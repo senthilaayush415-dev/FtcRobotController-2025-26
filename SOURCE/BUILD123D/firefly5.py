@@ -252,14 +252,23 @@ def make_adapter():
         a -= Pos(0, 0, zb+3)*extrude(core, amount=(z1-4)-(zb+3))
         pts = [(x, y) for x, y in MOUNT_H + list(ROBOT_HOLES) if y*s > 0]
         for x, y in pts: a += cyl(x, y, 13, zb, z1)
-        for xq in sorted({round(x0 + (x1-x0)*k/6, 1) for k in (1, 2, 3, 4, 5)}): a += box(xq-1.5, xq+1.5, ya, yb, zb, z1)
+        pod = (s < 0)                                                             # right rail carries the home switch
+        for xq in sorted({round(x0 + (x1-x0)*k/6, 1) for k in (1, 2, 3, 4, 5)}):
+            if not (pod and abs(xq) < HOME_SW["L"]/2 + 6): a += box(xq-1.5, xq+1.5, ya, yb, zb, z1)
         for i in range(int((x1-x0-24)//16) + 1):                                   # web windows, constant 8 mm / 16 mm pitch
             xw = x0 + 12 + 16*i
-            if all(abs(xw - x) > 11 for x, _ in pts) and all(abs(xw - (x0 + (x1-x0)*k/6)) > 6 for k in (1, 2, 3, 4, 5)):
+            if all(abs(xw - x) > 11 for x, _ in pts) and all(abs(xw - (x0 + (x1-x0)*k/6)) > 6 for k in (1, 2, 3, 4, 5)) \
+               and not (s < 0 and abs(xw) < HOME_SW["L"]/2 + 8):
                 a -= ycyl(xw, (zb+3+z1-4)/2, 8.0, ya-1, yb+1)
         if s > 0:                                                                 # rotation stop + two gussets
             a += box(-12, 12, 86, 92, z1-1, ZR0+6)
             for gx, dx in ((-12, -10), (12, 10)): a += gusset_y(gx, 89.0, z1, dx, ZR0+6-z1-0.5, 6.0)
+        if s < 0:                                                                 # home switch pod: slot from the top
+            L, H, T = HOME_SW["L"], HOME_SW["H"], HOME_SW["T"]; zs = z1 - 0.5 - H
+            a += box(-L/2 - 5, L/2 + 5, -HOME_R - T/2 - 3, -HOME_R + T/2 + 3, min(zb, zs - 3), z1)
+            a -= box(-L/2 - 0.3, L/2 + 0.3, -HOME_R - T/2 - 0.3, -HOME_R + T/2 + 0.3, zs, z1 + 1)
+            for dx in (-HOME_SW["hole"]/2, HOME_SW["hole"]/2):
+                a -= ycyl(dx, zs + H/2, 3.4, -HOME_R - T/2 - 4, -HOME_R + T/2 + 4)      # M3 through, nut on the far side
         for x, y in pts: a -= cyl(x, y, M4C, zb-30, z1+30)
         for x, y in MOUNT_H:
             if y*s > 0: a -= cyl(x, y, INSERT, zb-1, zb+8.5)
@@ -406,7 +415,14 @@ def roller_set():
     for a in RR["stations"]:
         b, x, k = station(a); out["brg"] += b; out["axle"] += x; out["bracket"].append(("station", a, k))
     return out
-FUNNEL_H = [(-66.0, -62.0), (-66.0, 62.0)]                       # v0.5: funnel posts screw up into base inserts
+FUNNEL_H = [(-66.0, -62.0), (-66.0, 62.0)]
+# v0.5 turret homing: REV-31-1462 magnetic limit switch standing on edge in a pod of the RIGHT rail, magnet in a pocket
+# under the stop tab (tab points -Y at turret 0 deg, so home = 0 deg). Trigger 10 mm top / 5 mm side (REV docs).
+HOME_SW = dict(L=p("home_switch_len", 41.5, MEASURE, "REV-31-1462 board length from the REV drawing (verify on STEP)"),
+               H=p("home_switch_w", 22.6, MEASURE), T=p("home_switch_thick", 7.0, MEASURE, "board + components"),
+               hole=p("home_switch_hole_pitch", 32.0, MEASURE, "M3 clearance, along the length"))
+MAG_D, MAG_T = p("home_magnet_d", 10.0, MEASURE, "REV mountable magnet; pocket is press-fit + glue"), p("home_magnet_t", 3.0, MEASURE)
+HOME_R = 84.0                                                      # magnet radius on the stop tab                       # v0.5: funnel posts screw up into base inserts
 def ring_pockets(face, nodes, rib, rim, rf, keep=None, min_area=80.0):
     """lightening pockets for an arbitrary 2D face: (face inset by rim) - (node bosses + Delaunay ribs + keep)"""
     pts = [(x, y) for x, y, r in nodes]; k = None
@@ -464,7 +480,7 @@ def make_spacer():
     for x, y in RING_H: s -= cyl(x, y, M4C, 0, 99)
     return single(s)
 def rot_plate_profile():
-    f = Circle(ROT_R) + Rot(0, 0, -90)*Pos((ROT_R - 8 + 92)/2, 0)*Rectangle(92 - (ROT_R - 8), 12)
+    f = Circle(ROT_R) + Rot(0, 0, -90)*Pos((ROT_R - 8 + 92)/2, 0)*Rectangle(92 - (ROT_R - 8), 12) + disc(0, -HOME_R, MAG_D/2 + 2.5)
     return rnd(f, 3.0, 5.0)
 CABLE_ANCHORS = [165.0, 195.0]
 def make_rot_plate():
@@ -481,6 +497,7 @@ def make_rot_plate():
     s -= cyl(0, 0, BORE+1, 0, 99)
     for x, y in RING_H: s -= cyl(x, y, M4C, 0, 99) + cyl(x, y, 7.8, ZR1-4, ZR1+1)
     for x, y in FOOT_H: s -= cyl(x, y, M4C, 0, 99)
+    s -= cyl(0, -HOME_R, MAG_D + 0.2, ZR0 - 1, ZR0 + MAG_T)                    # home magnet pocket (from below)
     for a in CABLE_ANCHORS:
         for dr in (-4.0, 4.0):
             x, y = polar(79.0, a + math.degrees(dr/79.0))
@@ -643,6 +660,8 @@ def make_belt_cover():
     c = outer - inner
     for q in LEGS: c += ycyl(*q, 10, Y1, Y1+18) + prism_xz(hull([(*q, 5), (*closest_on_hull(q, r24 + 2.5, r16 + 2.5), 3)]), Y1+5, Y1+17)
     for q in LEGS: c -= ycyl(*q, M4C, 0, 200) + ycyl(*q, 8, Y1+17.6, Y1+20)
+    c -= box(-106, 54, Y1-1, Y1+16.0, ZR1-1, ZR1+7)                          # clear the foot flange (+1 mm)
+    for gx, gh in GUSSETS: c -= box(gx-3, gx+3, Y1-1, Y1+14, ZR1+5, ZR1+7+gh)  # and its gussets
     return single(c)
 def closest_on_hull(q, r_w, r_m):
     mx, mz = MOTOR_XZ; t = max(0.0, min(1.0, ((q[0]-WC[0])*(mx-WC[0]) + (q[1]-WC[1])*(mz-WC[1]))/((mx-WC[0])**2 + (mz-WC[1])**2)))
@@ -867,14 +886,14 @@ def fun_w(x, xe):
     return 50.0 + (hw - 50.0)*0.5*(1 + math.cos(math.pi*t))
 def make_funnel():
     """v0.5: lofted feeding funnel - smooth cosine-converging walls (no corners for a piece to catch on), 8 mm cove
-    between floor and walls (anti-jam, centres the pieces), 15 mm entry flare, rounded top lip, two posts screwing up
+    between floor and walls (anti-jam, centres the pieces), 10 mm entry flare, rounded top lip, two posts screwing up
     into base inserts, gate guide channel and removable gate access (the slab drops out below after 2 screws)."""
     xe = GATE_X[0] - 6; t = 3.0; c = 8.0
     top = min(FLOOR - 4 + 48, -BASE_T - 5)
     secs = []
     for i in range(13):
         x = FUN_X0 + (xe - FUN_X0)*i/12
-        w = fun_w(x, xe); fl = 15.0*max(0.0, 1 - (x - FUN_X0)/30.0)
+        w = fun_w(x, xe); fl = 10.0*max(0.0, 1 - (x - FUN_X0)/30.0)
         poly = [(-w-t-fl, top), (-w-t, FLOOR-4), (w+t, FLOOR-4), (w+t+fl, top), (w+fl, top), (w, FLOOR+c), (w-c, FLOOR),
                 (-(w-c), FLOOR), (-w, FLOOR+c), (-w-fl, top)]
         secs.append(make_face(Polyline(*[(x, y, z) for y, z in poly], close=True)))
@@ -882,7 +901,7 @@ def make_funnel():
     for k in (-1, 1):
         f += box(GATE_X[0]-6, GATE_X[1]+6, *sorted((k*50, k*60)), FLOOR-GATE_H-6, min(FLOOR+GATE_H+4, -BASE_T-4.5))
         f -= box(GATE_X[0]-0.4, GATE_X[1]+0.4, *sorted((k*49, k*55)), FLOOR-GATE_H-10, FLOOR+GATE_H+10)
-    f += box(xe-2, GATE_X[1]+6, -56, 56, FLOOR-4, FLOOR)                       # floor bridge to the guide walls
+    f += box(xe-2, GATE_X[0]-0.4, -56, 56, FLOOR-4, FLOOR)                     # floor bridge up to the gate slot
     f -= box(GATE_X[0]-0.4, GATE_X[1]+0.4, -55, 55, FLOOR-GATE_H-10, FLOOR+0.01)
     f -= box(GATE_X[0]-3.4, GATE_X[1]+0.4, -63, -49, FLOOR-GATE_H-20, FLOOR+GATE_H+10)
     for x, y in FUNNEL_H:
@@ -974,6 +993,11 @@ PLAT_NEEDED = max(v.get("plat", -999) for v in FEED.values() if v["ok"]) if any(
 TH_HI = p("lift_top_angle", round(th_for_top(PLAT_NEEDED + 3.0), 1), PROV, "servo angle at the top of the stroke (plus 3 mm)")
 XFER = dict(transfer_frame=make_transfer_frame(TH_HI), lift_frame=make_lift_frame(TH_HI), transfer_funnel=make_funnel(), gate_servo_bracket=make_gate_servo_bracket())
 
+# v0.5 sensors (envelopes from the REV drawings until the REV STEP files are verified - see MANUFACTURERS/key_specs.md)
+_ro = TUBE_ID/2 + TUBE_WALL
+SENSORS = dict(home_switch_REV_31_1462=box(-HOME_SW["L"]/2, HOME_SW["L"]/2, -HOME_R - HOME_SW["T"]/2, -HOME_R + HOME_SW["T"]/2,
+                                           PLATFORM_Z - T0 - 0.5 - HOME_SW["H"], PLATFORM_Z - T0 - 0.5),
+               color_sensor_REV_31_1557=box(_ro + 4, _ro + 4 + SENS_D, -SENS_W/2, SENS_W/2, SENS_Z - SENS_H/2, SENS_Z + SENS_H/2))
 # %% CELL 8: assemblies
 def turret_parts(ball_name="POLLEN", lift=None, gate_closed=False, proxy=False, export=False):
     lift = TH_LO if lift is None else lift
@@ -982,7 +1006,8 @@ def turret_parts(ball_name="POLLEN", lift=None, gate_closed=False, proxy=False, 
         rot["compliant_wheels"] = ycyl(*WC, WHEEL_D, -WHEEL_W, WHEEL_W) - ycyl(*WC, 14, -30, 30)
     stat = {**STATIC, **XFER, **HW_STATIC, **lift_hw(lift), **gate_hw(gate_closed),
             "lift_bars": make_lift_bars(lift), "lift_platform": make_platform(lift, TH_HI),
-            "gate_slab": make_gate(gate_closed), "gate_link": make_gate_link(gate_closed), "gate_crank": make_gate_crank(gate_closed)}
+            "gate_slab": make_gate(gate_closed), "gate_link": make_gate_link(gate_closed), "gate_crank": make_gate_crank(gate_closed),
+            **SENSORS}
     return (proxy_of(rot), proxy_of(stat)) if proxy else (rot, stat)
 def assembly(ball_name="POLLEN", angle=0, lift=None, explode=0.0, with_ball=False, label="turret", light=True):
     """light=True: vendor parts as measured envelopes (files about 1/30 the size); light=False: full goBILDA STEP detail."""
@@ -1071,6 +1096,10 @@ def build_registry():
     for x, y in GATE_BRK_H: hw(M4[12], "M4 SHCS gate servo bracket to tube flange (insert)", ax(x, y, FLOOR-10+1.5, "+z"))
     for x, y in XFER_H: hw(M4[16], "M4 SHCS transfer frame to base (insert)", ax(x, y, -BASE_T-4, "+z"))
     for x, y in FUNNEL_H: hw(M4[16], "M4 SHCS funnel post to base (insert)", ax(x, y, -19.0, "+z"))
+    hw("REV-31-1462", "REV Magnetic Limit Switch (turret home), with its magnet in the stop-tab pocket", group="stat", src="REV", note="mount from REV drawing; STEP verification pending")
+    hw("REV-31-1557", "REV Color Sensor V3 (piece presence at the seat, I2C)", group="stat", src="REV", note="envelope 26x26x8 MEASURE")
+    for k in range(2): hw("M3 x 16 SHCS + M3 nut (generic, supplier TBD)", "home switch to rail pod", group="stat", note="awaiting selection")
+    for k in range(2): hw("M3 x 8 SHCS (generic, supplier TBD)", "colour sensor to housing pad (threads into printed 2.5 mm hole; heat-set M3 insert alternative)", group="stat", note="awaiting selection")
     for x, y in LIFT_POSTS: hw(M4[25] if False else M4[40], "M4 SHCS lift post to tube floor (insert) - length from post height", ax(x, y, LIFT_ZB-24, "+z"))
     # lift pivots: every scissor joint except the synced stage-1 crossing; screw + nyloc
     for i, (bl, br, tl, tr) in enumerate(lift_pins(TH_LO)):
@@ -1156,7 +1185,7 @@ INTENDED = [{"wheel_shaft_2106", x} for x in ("compliant_wheels", "pulley_wheel_
             {"lift_sync_shaft_2106", "lift_sync_collars"}, {"lift_bars", "lift_far_pivot_screw_M4"}, {"lift_far_pivot_screw_M4", "lift_frame"},
             {"gate_hub_1908", "gate_servo_2000_0025_0003"}, {"gate_servo_bracket", "gate_servo_2000_0025_0003"}, {"gate_crank", "gate_hub_1908"}, {"gate_pin_screws_M4", "gate_crank"},
             {"gate_pin_screws_M4", "gate_link"}, {"gate_pin_screws_M4", "gate_slab"},
-            {"printed_pinion", "turret_motor"}, {"base_plate", "turret_motor"}, {"pinion_hub_1309", "turret_motor"}, {"pinion_hub_1309", "printed_pinion"},
+            {"printed_pinion", "turret_motor"}, {"base_plate", "turret_motor"}, {"home_switch_REV_31_1462", "mount_rail_right"}, {"color_sensor_REV_31_1557", "transfer_frame"}, {"pinion_hub_1309", "turret_motor"}, {"pinion_hub_1309", "printed_pinion"},
             {"roller_axles_2106", "roller_bearings_22mm"},
             {"printed_pinion", "roller_ring"}, {"pinion_guard", "turret_motor"}] + \
            [{"roller_axles_2106", f"roller_bracket_station_{a}"} for a in RR["stations"]] + [{"roller_bearings_22mm", "roller_ring"}]
