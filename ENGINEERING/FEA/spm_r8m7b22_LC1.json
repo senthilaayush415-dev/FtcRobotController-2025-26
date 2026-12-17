@@ -1,0 +1,34 @@
+{
+ "part": "spm_r8m7b22_LC1",
+ "nodes": 122372,
+ "elements": 70962,
+ "loads": [
+  [
+   "wheel shaft: belt 51 N toward motor + squeeze 30 N",
+   314,
+   [
+    79.01098302814495,
+    0.0,
+    -17.331359673132667
+   ]
+  ],
+  [
+   "motor: belt reaction 51 N",
+   674,
+   [
+    -50.8202044045677,
+    0.0,
+    7.070755373362602
+   ]
+  ]
+ ],
+ "max_disp_mm": 0.5802801817751821,
+ "max_vm_MPa": 5.7402448851527765,
+ "max_vm_away_from_BC_MPa": 5.7402448851527765,
+ "max_p1_away_MPa": 1.9394511437401256,
+ "max_interlayer_tension_away_MPa": 0.256349,
+ "allow_inplane_MPa": 23.6,
+ "allow_interlayer_MPa": 15.200000000000001,
+ "SF_inplane": 12.168391081246156,
+ "SF_interlayer": 59.29416537610836
+}

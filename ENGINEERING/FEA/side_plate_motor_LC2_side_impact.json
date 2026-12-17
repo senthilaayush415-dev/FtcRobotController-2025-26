@@ -1,0 +1,34 @@
+{
+ "part": "side_plate_motor_LC2_side_impact",
+ "nodes": 113267,
+ "elements": 63996,
+ "loads": [
+  [
+   "motor 0.383 kg at 10 g sideways (no help from braces assumed)",
+   677,
+   [
+    0.0,
+    -37.572300000000006,
+    0.0
+   ]
+  ],
+  [
+   "wheel half assembly 0.15 kg at 10 g sideways",
+   310,
+   [
+    0.0,
+    -14.715,
+    0.0
+   ]
+  ]
+ ],
+ "max_disp_mm": 6.256584348171086,
+ "max_vm_MPa": 45.79638759965003,
+ "max_vm_away_from_BC_MPa": 45.79638759965003,
+ "max_p1_away_MPa": 48.01546034586204,
+ "max_interlayer_tension_away_MPa": 3.63559,
+ "allow_inplane_MPa": 23.6,
+ "allow_interlayer_MPa": 15.200000000000001,
+ "SF_inplane": 0.49150835647530855,
+ "SF_interlayer": 4.180889484237772
+}

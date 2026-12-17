@@ -1,0 +1,26 @@
+part,material,nozzle,orientation,layer_mm,walls,infill,top_bottom,supports,brim,post_processing
+base_plate,PETG-CF,0.4 hardened,flat,0.20,4,gyroid 30%,5/5,none,no,4 inserts from underside
+rotating_plate / spacer_ring,PETG-CF,0.4 hardened,flat,0.20,4,gyroid 40%,5/5,none,no,2 cable-anchor inserts
+mount_rail_left / right,PETG-CF (PAHT-CF later),0.4 hardened,upside down (as exported),0.20,5,gyroid 50%,6/6,none,yes,check rail flatness before bolting
+mount_spacer_1..4,PETG-CF,0.4 hardened,upright,0.20,5,100%,-,none,no,
+side_plate_motor / plain,PETG-CF (PAHT-CF later),0.4 hardened,flat (as exported),0.20,5,gyroid 40%,6/6,none,yes,press bearings from outside
+shooter_guard,PETG,0.4,on side,0.20,3,gyroid 20%,4/4,"tree, lugs",no,4 inserts
+brace_rear / brace_top,PETG-CF,0.4 hardened,on side,0.20,4,100%,-,none,no,
+belt_cover,PETG,0.4,flat,0.20,3,gyroid 15%,4/4,none,no,
+floating_ramp,PETG (TPU 95A face liner optional),0.4,on side,0.16,4,gyroid 40%,5/5,tree,no,4 inserts; lead-in edge sanded smooth
+lift_bar_x12,PETG-CF,0.4 hardened,flat,0.16,4,100%,-,none,no,ream holes 4.2 mm
+lift_platform,PETG,0.4,upside down,0.20,4,gyroid 40%,5/5,none,no,top face smooth
+lift_frame,PETG-CF,0.4 hardened,base down,0.20,4,gyroid 40%,5/5,tree under servo pocket,yes,bearing pocket per coupon
+transfer_frame,PETG,0.4,flange down,0.20,3,gyroid 25%,4/4,tree,yes,4 inserts for lift posts
+transfer_funnel,PETG,0.4,floor down,0.20,3,gyroid 15%,4/4,none,yes,gate slots: test fit slab
+gate_slab / gate_link,PETG,0.4,on edge / flat,0.16,4,100%,-,none,no,
+"pinion_guard, cable anchors",PETG,0.4,flat,0.20,3,20%,4/4,none,no,
+roller_ring (roller mode),PAHT-CF dried 80 C 12 h,0.4 hardened,flat,"0.12 on teeth, 0.20 rest",5,100%,-,none,yes,flange faces are wear faces; keep a spare
+printed_pinion (roller mode),PAHT-CF,0.4 hardened,flat,0.12,5,100%,-,none,no,bolts to 1309 hub
+roller_bracket_station_* (roller mode),PETG-CF,0.4 hardened,base down,0.20,5,100%,-,tree for angled axle bores,no,ream axle holes 8.2
+"coupons, template",PLA or PETG,0.4,flat,0.20,2,15%,3/3,none,no,
+gate_crank (v0.4),PETG-CF,0.4 hardened,flat (as exported),0.20,5,100%,-,none,no,"1 insert (crank pin), 4 counterbored M4 to the 1908 hub"
+gate_servo_bracket (v0.4),PETG-CF,0.4 hardened,ear plate down,0.20,5,gyroid 50%,6/6,tree supports under the top pad,yes,2 screws into flange inserts
+lift_sync_collar_x2 (v0.4),PETG-CF,0.4 hardened,flat,0.12,4,100%,-,none,no,"tap the 2.8 mm hole M3, set screw on a REX flat"
+lift_bar_x12 (v0.4 note),PETG-CF,0.4 hardened,flat,0.12,4,100%,-,none,no,"stage-1 A bars: 8.15 hex bore (keyed to sync shaft); stage-1 B bars: 8.4 round; stage-0 near A bar: 30 mm hub boss with 16 mm pattern. Print from the per-bar STEP set, they are no longer identical"
+side_plate_motor / plain (v0.4),PETG-CF,0.4 hardened,flat on the inner face,0.20,4,gyroid 40%,5/5,none,no,"triangulated pockets: print with 4 walls so every rib is solid perimeter; inserts for legs; bearing pressed from outside"

@@ -1,0 +1,119 @@
+python     3.13.18
+build123d  0.14.0
+OCP        8.0.1.1.0
+trimesh    5.2.5
+numpy      2.5.3
+colab      False
+smoke test passed
+PASS [exact] base_plate: one valid solid, fits 256 mm bed solids=1 198x180x8
+PASS [exact] pinion_guard: one valid solid, fits 256 mm bed solids=1 41x79x25
+PASS [exact] mount_spacer_1: one valid solid, fits 256 mm bed solids=1 12x12x9
+PASS [exact] mount_spacer_2: one valid solid, fits 256 mm bed solids=1 12x12x9
+PASS [exact] mount_spacer_3: one valid solid, fits 256 mm bed solids=1 12x12x9
+PASS [exact] mount_spacer_4: one valid solid, fits 256 mm bed solids=1 12x12x9
+PASS [exact] mount_rail_right: one valid solid, fits 256 mm bed solids=1 203x17x18
+PASS [exact] mount_rail_left: one valid solid, fits 256 mm bed solids=1 203x17x27
+PASS [exact] cable_anchor_base: one valid solid, fits 256 mm bed solids=1 16x10x14
+PASS [exact] spacer_ring: one valid solid, fits 256 mm bed solids=1 140x140x10
+PASS [exact] rotating_plate: one valid solid, fits 256 mm bed solids=1 168x176x8
+PASS [exact] side_plate_motor: one valid solid, fits 256 mm bed solids=1 242x23x88
+PASS [exact] side_plate_plain: one valid solid, fits 256 mm bed solids=1 228x23x88
+PASS [exact] shooter_guard: one valid solid, fits 256 mm bed solids=1 101x106x60
+PASS [exact] brace_rear: one valid solid, fits 256 mm bed solids=1 12x106x12
+PASS [exact] brace_top: one valid solid, fits 256 mm bed solids=1 12x106x12
+PASS [exact] belt_cover: one valid solid, fits 256 mm bed solids=1 225x19x78
+PASS [exact] transfer_frame: one valid solid, fits 256 mm bed solids=1 154x160x96
+PASS [exact] kicker_frame: one valid solid, fits 256 mm bed solids=1 72x122x39
+PASS [exact] transfer_funnel: one valid solid, fits 256 mm bed solids=1 158x226x130
+PASS [exact] floating_ramp: one valid solid, fits 256 mm bed solids=1 39x104x72
+PASS [exact] kicker_arm: one valid solid, fits 256 mm bed solids=1 200x58x34
+PASS [exact] gate_slab: one valid solid, fits 256 mm bed solids=1 7x116x68
+PASS [exact] gate_link: one valid solid, fits 256 mm bed solids=1 12x5x59
+PASS [exact] rotating head self-interference, ramp at POLLEN position []
+PASS [exact] rotating head self-interference, ramp at NECTAR position []
+  head self-interference 98 s
+FAIL [simplified] stationary parts self-interference (kicker down, gate open) [('transfer_frame', 'kicker_hubshaft_1910', 436.7), ('transfer_frame', 'gate_slab', 278.8), ('kicker_frame', 'kicker_arm', 61.6)]
+  stationary self-interference 67 s
+PASS [exact] hard stops +168.1/-168.1; software +/-163 deg
+PASS [simplified] rotation sweep 15 deg steps, both ramp positions, against stationary parts {}
+  rotation sweep 8 s
+  sweeps 0 s
+FAIL [kinematic] POLLEN: stays on the tines over the whole stroke max contact 188 mm of 183
+PASS [kinematic] POLLEN: wall guidance until the wheel takes it wheel contact at 76.0 deg; unguided steps []
+INFO [kinematic] POLLEN: stroke angle pinch reached at 77.0 deg; command 78.0 deg
+FAIL [kinematic] POLLEN: ball and kicker clear all stationary parts through the stroke (gate closed) {'arm-kicker_frame': [0.0, 2.0, 4.0, 6.0], 'arm-base_plate': [36.0, 38.0, 40.0, 42.0], 'arm-gobilda_motor_mount': [40.0, 42.0, 44.0, 46.0], 'arm-pinion_guard': [44.0, 46.0, 48.0, 50.0], 'arm-transfer_frame': [44.0, 46.0, 50.0, 52.0], 'arm-turret_pinion': [44.0, 46.0, 48.0, 50.0], 'arm-gobilda_outer_race': [50.0, 52.0, 54.0, 56.0], 'ball-transfer_frame': [72.0]}
+    POLLEN -163 (False, ['arm-compliant_wheels', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-spacer_ring'], -21.9, False)
+    POLLEN -148 (False, ['arm-compliant_wheels', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring'], -20.5, False)
+    POLLEN -133 (False, ['arm-compliant_wheels', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring'], -18.4, False)
+    POLLEN -118 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring'], -15.6, False)
+    POLLEN -103 (False, ['arm-belt_cover', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring'], -12.5, False)
+    POLLEN -88 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'shooter_guard'], -9.1, False)
+    POLLEN -73 (True, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'shooter_guard'], -5.8, False)
+    POLLEN -58 (True, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'shooter_guard'], -2.7, False)
+    POLLEN -43 (True, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'shooter_guard'], -0.1, False)
+    POLLEN -28 (True, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'shooter_guard'], 1.9, False)
+    POLLEN -13 (True, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-spacer_ring', 'shooter_guard'], 3.1, False)
+    POLLEN 2 (True, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-spacer_ring', 'shooter_guard'], 3.4, False)
+    POLLEN 17 (True, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-spacer_ring', 'shooter_guard'], 2.8, False)
+    POLLEN 32 (True, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'shooter_guard'], 1.4, False)
+    POLLEN 47 (True, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'shooter_guard'], -0.7, False)
+    POLLEN 62 (True, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'shooter_guard'], -3.5, False)
+    POLLEN 77 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'shooter_guard'], -6.6, False)
+    POLLEN 92 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring'], -10.0, False)
+    POLLEN 107 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring'], -13.3, False)
+    POLLEN 122 (False, ['arm-compliant_wheels', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring'], -16.4, False)
+    POLLEN 137 (False, ['arm-compliant_wheels', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring'], -19.0, False)
+    POLLEN 152 (False, ['arm-compliant_wheels', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring'], -21.0, False)
+FAIL [kinematic] POLLEN: feed works at every turret angle (wheel engaged, no hard contact, no ramp-edge hit) OK at 0/22 angles; failing: [-163, -148, -133, -118, -103, -88, -73, -58]; lateral offset range -21.9..3.4 mm
+FAIL [kinematic] NECTAR: stays on the tines over the whole stroke max contact 293 mm of 183
+FAIL [kinematic] NECTAR: wall guidance until the wheel takes it wheel contact at 68.0 deg; unguided steps [67.0]
+INFO [kinematic] NECTAR: stroke angle pinch reached at 69.3 deg; command 78.0 deg
+FAIL [kinematic] NECTAR: ball and kicker clear all stationary parts through the stroke (gate closed) {'arm-kicker_frame': [0.0, 2.0, 4.0, 6.0], 'arm-base_plate': [36.0, 38.0, 40.0, 42.0], 'arm-gobilda_motor_mount': [40.0, 42.0, 44.0, 46.0], 'arm-pinion_guard': [44.0, 46.0, 48.0, 50.0], 'arm-transfer_frame': [44.0, 46.0, 50.0, 52.0], 'arm-turret_pinion': [44.0, 46.0, 48.0, 50.0], 'arm-gobilda_outer_race': [50.0, 52.0, 54.0, 56.0], 'arm-ball(penetration)': [60.0], 'ball-transfer_frame': [62.0]}
+    NECTAR -163 (False, ['arm-compliant_wheels', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], -2.7, False)
+    NECTAR -148 (False, ['arm-compliant_wheels', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], -2.4, False)
+    NECTAR -133 (False, ['arm-compliant_wheels', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], -1.9, False)
+    NECTAR -118 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], -1.3, False)
+    NECTAR -103 (False, ['arm-belt_cover', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], -0.6, False)
+    NECTAR -88 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], 0.1, False)
+    NECTAR -73 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], 0.8, False)
+    NECTAR -58 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], 1.5, False)
+    NECTAR -43 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], 2.0, False)
+    NECTAR -28 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_motor', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], 2.5, False)
+    NECTAR -13 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], 2.7, False)
+    NECTAR 2 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], 2.8, False)
+    NECTAR 17 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], 2.7, False)
+    NECTAR 32 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], 2.4, False)
+    NECTAR 47 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], 1.9, False)
+    NECTAR 62 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], 1.3, False)
+    NECTAR 77 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], 0.6, False)
+    NECTAR 92 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], -0.1, False)
+    NECTAR 107 (False, ['arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], -0.8, False)
+    NECTAR 122 (False, ['arm-compliant_wheels', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], -1.5, False)
+    NECTAR 137 (False, ['arm-compliant_wheels', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], -2.0, False)
+    NECTAR 152 (False, ['arm-compliant_wheels', 'arm-gobilda_ring_and_inner_race', 'arm-rotating_plate', 'arm-side_plate_plain', 'arm-spacer_ring', 'brace_top', 'shooter_guard'], -2.5, False)
+FAIL [kinematic] NECTAR: feed works at every turret angle (wheel engaged, no hard contact, no ramp-edge hit) OK at 0/22 angles; failing: [-163, -148, -133, -118, -103, -88, -73, -58]; lateral offset range -2.7..2.8 mm
+  transfer simulation 43 s
+PASS [kinematic] POLLEN: ball held at the closed gate is clear of the kicker sweep 
+PASS [exact] POLLEN: open gate leaves the entry path clear 
+FAIL [exact] POLLEN: closed gate stops it 
+PASS [kinematic] NECTAR: ball held at the closed gate is clear of the kicker sweep 
+PASS [exact] NECTAR: open gate leaves the entry path clear 
+PASS [exact] NECTAR: closed gate stops it 
+PASS [exact] double feed: ball 1 seated is clear of the closing gate 
+FAIL [kinematic] double feed: gap needed between consecutive pieces for the gate to close POLLEN->POLLEN: 30.9 mm; POLLEN->NECTAR: 30.9 mm; NECTAR->POLLEN: 10.6 mm; NECTAR->NECTAR: 10.6 mm (touching pieces will jam the gate; see report)
+PASS [calc] kicker servo torque margin (2000-0025-0002: 21.6 kg-cm at 6 V) static need 3.3 kg-cm -> 6.6x
+INFO [calc] kicker stroke time at 6 V (0.20 s/60 deg) 0.26 s up, same down
+PASS [calc] servo electrical limits R502 (stall 2.5 A at 6 V, <4 A; output power < 8 W) est. peak output 2.8 W
+PASS [calc] servo travel needed (kicker) within 135 deg narrow-PWM range 78.0 deg
+PASS [assumed] start height <= 18 in (turret only) top 429 mm, margin 28 mm
+INFO [assumed] lowest turret point 87 mm above floor (3.43 in)
+PASS [assumed] stationary footprint at base level within mounting area 203 x 185
+INFO [exact] swept radius of the head (keep-out above your platform) R145 mm
+PASS [exact] mount adapter clears turret, transfer and the rotating head []
+PASS [calc] thread engagement ring screw M4x20 6.0 mm
+PASS [calc] thread engagement race/post screw M4x10 6.0 mm
+INFO [calc] belt 3412-0009-0445 centre distance 172.4 mm (16T:24T), slot +/-3.0 mm
+PASS [calc] wheel shaft bearing pocket fit 14.10 mm for 14 mm OD (coupon decides)
+
+done
+done

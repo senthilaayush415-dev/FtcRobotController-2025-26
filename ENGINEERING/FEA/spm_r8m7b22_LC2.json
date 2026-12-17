@@ -1,0 +1,34 @@
+{
+ "part": "spm_r8m7b22_LC2",
+ "nodes": 122372,
+ "elements": 70962,
+ "loads": [
+  [
+   "motor",
+   674,
+   [
+    0.0,
+    -37.572300000000006,
+    0.0
+   ]
+  ],
+  [
+   "wheel half",
+   314,
+   [
+    0.0,
+    -14.715,
+    0.0
+   ]
+  ]
+ ],
+ "max_disp_mm": 4.864343340678267,
+ "max_vm_MPa": 31.54990620523717,
+ "max_vm_away_from_BC_MPa": 31.54990620523717,
+ "max_p1_away_MPa": 32.39945095446573,
+ "max_interlayer_tension_away_MPa": 3.10925,
+ "allow_inplane_MPa": 23.6,
+ "allow_interlayer_MPa": 15.200000000000001,
+ "SF_inplane": 0.728407405210894,
+ "SF_interlayer": 4.888638739245799
+}

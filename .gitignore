@@ -1,0 +1,9 @@
+# generated outputs (rebuild with SOURCE/BUILD123D/firefly*.py); large vendor CAD is cached, not versioned
+out/
+*_out/
+vendor_cad/
+*.zip
+*.frd
+*.npz
+*FULL_VENDOR_DETAIL*.step
+__pycache__/

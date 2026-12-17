@@ -1,0 +1,20 @@
+id,failure,cause,consequence,likelihood_1to5,severity_1to5,prevention (v0.4 CAD / code),detection,recovery,validation
+F1,Gate closes on the next piece,pieces arrive touching (gap < 31 mm POLLEN / 11 mm NECTAR),"jam, double feed",4,4,"wedge-topped slab cams a touching piece back; your transfer must space pieces (OPEN, M2)","gate servo current, piece sensor (not yet in CAD)","reverse gate, re-cycle",T5
+F2,Lift cannot push the piece past the spring-loaded ramp,ramp spring > about 2-3 N (calc); lip face ratio 0.94,lift stalls below the wheel,4,4,"OPEN design conflict: choose spring from M12; options in report (latch-free soft spring + ramp hard stop, shallower lip, wheel-assisted entry)","lift servo stalls/ current",lower spring preload,"T4a, T5b"
+F3,POLLEN not gripped,spring preload too low; squeeze wrong,weak shot,3,3,tune squeeze/preload after M12,exit-speed spread,shim stop,T4
+F4,Piece rolls off the lift platform,ramp pushes it past the edge,drop into tube,2,3,platform 64x48 mm; model margin at +/-1.5 mm piece size,video,clear by hand,T5b
+F5,Scissor pivots wear or bind,printed bores on screw threads,lift sticks,3,3,"M4 screws + nyloc at 20 pivots; sync shaft keyed; spare bars",servo current,replace bars,T5d
+F6,Lift servo overheats,"torque above the 1/3-stall guideline near the ramp zone (calc 11-12 kg-cm vs 7.1)",slow lift; servo damage,3,3,"0.35 s software-ramped stroke (4 m/s2); hold at the bottom where torque is ~0",current / temperature,swap servo,T6
+F7,Piece rubs a bore (+0.1..+0.3 mm overlap in the model),nominal sizes + print tolerance,"drag, wear",3,2,"gauge-ring coupon; chamfer bore edges; tolerance study passes at +/-1.5 mm",video,sand,T5b
+F8,Belt skips or cannot be fitted,tension loss; flange interference,low wheel speed,2,3,"motor slot -6/+3 mm along the belt line; belt path checked clear of plates, cover and gussets",rpm log,re-tension,"T3, T6"
+F9,Turret hits stop at speed,software or encoder error,broken stop,2,4,"+/-163 deg software limit; stall-detect homing at 0.15 power only; aim() refuses to drive before homing",stall current,spare rail stop,T2
+F10,Cable snag on rotation,loop too short,dropout,3,5,"450 mm service loop, anchors on base and rotating plate; route after M14",telemetry,replace lead,T7
+F11,Rails flex on your robot,unknown support,aim error,3,3,"FEA: rail with 146 N stop impact deflects 0.07 mm (rail alone, robot holes fixed)",Limelight drift,add brace,after M3
+F12,Roller ring wear (roller mode),Hertz stress on PETG-CF,"play, noise",3,3,PAHT-CF ring; spare,tilt play,replace ring,T9
+F13,Printed gear tooth breaks (roller mode),stall at hard stop,no rotation,2,4,software limits; PAHT-CF,stall,spare ring,T9
+F14,Gate pinch point,"slab rises with up to 869 N near bottom dead centre and 545 N near top dead centre (stall torque / dz/dphi)",injury / crushed piece,3,4,"software interlock: no closing with a piece over the slab; slab top sits 1 mm below the floor when open; keep hands out (sign on robot)",inspection,-,T5
+F15,Flywheel failure,Gecko wheel has no published max speed; 6000 rpm motor drives it at up to 4000 rpm,debris,1,5,"guard arc; software cap 3500 wheel rpm until the spin test",vibration,replace,T3
+F16,Side plates bend in a side impact,"FEA: plate alone at 10 g sideways exceeds the knocked-down allowable (SF 0.5); braced frame see report",cracked plate,2,4,"braces + guard tie both plates (frame FEA); impact case assumed 10 g",inspection after impacts,spare plate (print 2),T8
+F17,Gate servo unmounted (v0.3 defect),no bracket in v0.3,gate does not move,-,-,v0.4 gate_servo_bracket under the tube flange,-,-,T5
+F18,Hub orientation / flange direction wrong at assembly,STEP orientation not verified for 1908 hub and 1611 flange,misfit,2,2,"marked VERIFY in BOM; dry-fit before inserts",dry fit,re-orient,T1
+F19,Fastener loosening (rotating head),vibration at 4000 rpm,parts loose,3,3,"nyloc nuts at feet; inserts + threadlocker (medium) on head screws",inspection,re-torque,T6

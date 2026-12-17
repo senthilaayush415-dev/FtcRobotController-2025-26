@@ -1,0 +1,5 @@
+src = open("/home/claude/v2/v4/firefly4.py").read()
+exec(src[src.index("# %% CELL 2"):src.index("RAMPS = {")].replace('USE_VENDOR_CAD = True', 'USE_VENDOR_CAD = False'))
+export_step(make_side_plate(1, lighten=False), "parts/side_plate_motor_v03_solid.step")
+export_step(make_side_plate(1), "parts/side_plate_motor.step")
+print(round(make_side_plate(1, lighten=False).volume), round(make_side_plate(1).volume))

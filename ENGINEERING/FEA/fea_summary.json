@@ -1,0 +1,172 @@
+{
+ "side_plate_motor_LC1_operating": {
+  "part": "side_plate_motor_LC1_operating",
+  "nodes": 113267,
+  "elements": 63996,
+  "loads": [
+   [
+    "wheel shaft: belt 51 N toward motor + squeeze 30 N",
+    310,
+    [
+     79.01098302814495,
+     0.0,
+     -17.331359673132667
+    ]
+   ],
+   [
+    "motor: belt reaction 51 N",
+    677,
+    [
+     -50.8202044045677,
+     0.0,
+     7.070755373362602
+    ]
+   ]
+  ],
+  "max_disp_mm": 0.7431753853700587,
+  "max_vm_MPa": 10.043603867166594,
+  "max_vm_away_from_BC_MPa": 10.043603867166594,
+  "max_p1_away_MPa": 3.423263870922811,
+  "max_interlayer_tension_away_MPa": 0.844028,
+  "allow_inplane_MPa": 23.6,
+  "allow_interlayer_MPa": 15.200000000000001,
+  "SF_inplane": 6.894005513410258,
+  "SF_interlayer": 18.008881221949984
+ },
+ "side_plate_motor_LC2_side_impact": {
+  "part": "side_plate_motor_LC2_side_impact",
+  "nodes": 113267,
+  "elements": 63996,
+  "loads": [
+   [
+    "motor 0.383 kg at 10 g sideways (no help from braces assumed)",
+    677,
+    [
+     0.0,
+     -37.572300000000006,
+     0.0
+    ]
+   ],
+   [
+    "wheel half assembly 0.15 kg at 10 g sideways",
+    310,
+    [
+     0.0,
+     -14.715,
+     0.0
+    ]
+   ]
+  ],
+  "max_disp_mm": 6.256584348171086,
+  "max_vm_MPa": 45.79638759965003,
+  "max_vm_away_from_BC_MPa": 45.79638759965003,
+  "max_p1_away_MPa": 48.01546034586204,
+  "max_interlayer_tension_away_MPa": 3.63559,
+  "allow_inplane_MPa": 23.6,
+  "allow_interlayer_MPa": 15.200000000000001,
+  "SF_inplane": 0.49150835647530855,
+  "SF_interlayer": 4.180889484237772
+ },
+ "mount_rail_left_LC3_stop_hit": {
+  "part": "mount_rail_left_LC3_stop_hit",
+  "nodes": 62083,
+  "elements": 36775,
+  "loads": [
+   [
+    "rotation stop: 2 x 6.5 N m / 89 mm = 146 N",
+    74,
+    [
+     -146.06741573033707,
+     0.0,
+     0.0
+    ]
+   ],
+   [
+    "turret 3.0 kg (assumed) at 3 g, half per rail",
+    1094,
+    [
+     0.0,
+     0.0,
+     -44.144999999999996
+    ]
+   ]
+  ],
+  "max_disp_mm": 0.06872858551345284,
+  "max_vm_MPa": 9.0500481650577,
+  "max_vm_away_from_BC_MPa": 4.4024294349075035,
+  "max_p1_away_MPa": 2.843799604755766,
+  "max_interlayer_tension_away_MPa": 1.08147,
+  "allow_inplane_MPa": 23.6,
+  "allow_interlayer_MPa": 15.200000000000001,
+  "SF_inplane": 8.298756340120821,
+  "SF_interlayer": 14.0549437339917
+ },
+ "side_plate_motor_v03solid_LC1_operating": {
+  "part": "side_plate_motor_v03solid_LC1_operating",
+  "nodes": 133538,
+  "elements": 79808,
+  "loads": [
+   [
+    "wheel shaft: belt 51 N toward motor + squeeze 30 N",
+    314,
+    [
+     79.01098302814495,
+     0.0,
+     -17.331359673132667
+    ]
+   ],
+   [
+    "motor: belt reaction 51 N",
+    674,
+    [
+     -50.8202044045677,
+     0.0,
+     7.070755373362602
+    ]
+   ]
+  ],
+  "max_disp_mm": 0.33538213882679324,
+  "max_vm_MPa": 4.435618154719611,
+  "max_vm_away_from_BC_MPa": 4.435618154719611,
+  "max_p1_away_MPa": 1.84725084872706,
+  "max_interlayer_tension_away_MPa": 0.280965,
+  "allow_inplane_MPa": 23.6,
+  "allow_interlayer_MPa": 15.200000000000001,
+  "SF_inplane": 12.77574186324654,
+  "SF_interlayer": 54.09926503301123
+ },
+ "side_plate_motor_v03solid_LC2_side_impact": {
+  "part": "side_plate_motor_v03solid_LC2_side_impact",
+  "nodes": 133538,
+  "elements": 79808,
+  "loads": [
+   [
+    "motor 0.383 kg at 10 g sideways (no help from braces assumed)",
+    674,
+    [
+     0.0,
+     -37.572300000000006,
+     0.0
+    ]
+   ],
+   [
+    "wheel half assembly 0.15 kg at 10 g sideways",
+    314,
+    [
+     0.0,
+     -14.715,
+     0.0
+    ]
+   ]
+  ],
+  "max_disp_mm": 2.6964134373309223,
+  "max_vm_MPa": 15.919304832399277,
+  "max_vm_away_from_BC_MPa": 15.919304832399277,
+  "max_p1_away_MPa": 16.302161336483493,
+  "max_interlayer_tension_away_MPa": 2.51423,
+  "allow_inplane_MPa": 23.6,
+  "allow_interlayer_MPa": 15.200000000000001,
+  "SF_inplane": 1.4476608047783381,
+  "SF_interlayer": 6.045588510199942
+ }
+}

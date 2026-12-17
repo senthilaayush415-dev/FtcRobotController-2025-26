@@ -1,0 +1,34 @@
+{
+ "part": "mount_rail_left_LC3_stop_hit",
+ "nodes": 62083,
+ "elements": 36775,
+ "loads": [
+  [
+   "rotation stop: 2 x 6.5 N m / 89 mm = 146 N",
+   74,
+   [
+    -146.06741573033707,
+    0.0,
+    0.0
+   ]
+  ],
+  [
+   "turret 3.0 kg (assumed) at 3 g, half per rail",
+   1094,
+   [
+    0.0,
+    0.0,
+    -44.144999999999996
+   ]
+  ]
+ ],
+ "max_disp_mm": 0.06872858551345284,
+ "max_vm_MPa": 9.0500481650577,
+ "max_vm_away_from_BC_MPa": 4.4024294349075035,
+ "max_p1_away_MPa": 2.843799604755766,
+ "max_interlayer_tension_away_MPa": 1.08147,
+ "allow_inplane_MPa": 23.6,
+ "allow_interlayer_MPa": 15.200000000000001,
+ "SF_inplane": 8.298756340120821,
+ "SF_interlayer": 14.0549437339917
+}

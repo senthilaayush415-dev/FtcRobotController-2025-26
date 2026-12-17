@@ -1,0 +1,66 @@
+name,value,classification,note
+robot_w,438.15,USER-SUPPLIED,
+robot_l,413.63899999999995,USER-SUPPLIED,
+robot_h,355.59999999999997,USER-SUPPLIED,
+mount_w,184.912,USER-SUPPLIED,
+mount_l,203.2,USER-SUPPLIED,
+platform_z,330.2,USER-SUPPLIED,floor to top of mounting platform
+platform_t_robot,3.0,MEASUREMENT REQUIRED,your plate thickness
+xfer_floor_z,203.2,USER-SUPPLIED,ASSUMED = underside of ball at transfer exit
+xfer_opening_w,215.89999999999998,USER-SUPPLIED,
+mount_area_center_x,27.0,PROVISIONAL,mount-area centre from turret axis toward +X; roller base is 25 mm longer at -X
+adapter_robot_holes,"[(-64.6, -82.5), (-64.6, 82.5), (118.6, -82.5), (118.6, 82.5)]",MEASUREMENT REQUIRED,where the adapter bolts to your robot; corners assumed
+pollen_d,71.1,VERIFIED,manual 9.8 approx 2.8 in
+nectar_d,91.4,VERIFIED,manual 9.8 approx 3.6 in
+ball_mass_bound,0.1,MEASUREMENT REQUIRED,"kg, upper bound assumed; manual gives none"
+start_cube,457.2,VERIFIED,R102
+expanded_h,736.5999999999999,VERIFIED,R105
+base_t,8.0,PROVISIONAL,
+ring_top,20.0,MANUFACTURER-SPECIFIED,
+turret_bore,105.0,MANUFACTURER-SPECIFIED,
+rot_plate_t,8.0,PROVISIONAL,
+rot_plate_r,84.0,PROVISIONAL,
+rot_plate_clearance,3.0,PROVISIONAL,rotating plate above platform top
+base_bottom_z,295.2,PROVISIONAL,derived: hangs below the platform
+launch_angle_deg,70.0,PROVISIONAL,from horizontal; tune by test
+wheel_d,72.0,MANUFACTURER-SPECIFIED,"goBILDA 3613-0014-0072 Gecko, STEP measured"
+wheel_w_each,24.0,MANUFACTURER-SPECIFIED,
+squeeze,7.0,PROVISIONAL,total diametral squeeze on both pieces
+pinch_height,15.0,PROVISIONAL,v0.3: lowered 10 mm from v0.2 for start-height margin
+barrel_inner_w,106.0,PROVISIONAL,
+side_plate_t,8.0,PROVISIONAL,
+motor_d,37.5,MANUFACTURER-SPECIFIED,Yellow Jacket STEP
+belt_pitch_length,445.0,MANUFACTURER-SPECIFIED,goBILDA 3412-0009-0445
+wheel_shaft_cut_len,143.0,PROVISIONAL,cut a 2106-4008-1680 (168 mm) shaft; keep the E-clip end
+m4_clear,4.5,PROVISIONAL,
+m4_insert_hole,5.6,MANUFACTURER-SPECIFIED,ruthex M4x8.1 / McMaster 94459A170: 5.6 mm hole
+shaft_bearing_od,14.0,MANUFACTURER-SPECIFIED,"1611-0514-4008: 14 OD, 15 flange, 5 wide"
+bearing_clear,0.1,PROVISIONAL,tune with coupon
+servo_geometry,"2000-0025-000x body 40x20x27.2, ears 54.3 wide, holes 43.5x10, spline offset 10",VERIFIED,goBILDA STEP
+hub_1908_t,8.0,MANUFACTURER-SPECIFIED,v0.4: goBILDA STEP is 8.0 mm overall (v0.3 used 6.0)
+lift_tube_id,97.0,PROVISIONAL,NECTAR 91.4 + 5.6
+lift_link_pitch,50.0,PROVISIONAL,scissor pin spacing
+wheel_engagement_for_handoff,2.0,PROVISIONAL,mm of tyre compression before the lift may stop
+gate_height,60.0,PROVISIONAL,reduced automatically when the space below the base is shorter (roller mode)
+ramp_float,42.30000000000001,PROVISIONAL,slot length: NECTAR must push the ramp past its squeeze position while rising (feed model)
+adapter_t,6.0,PROVISIONAL,
+adapter_rib_depth,12.0,PROVISIONAL,
+motor_slot_in,6.0,PROVISIONAL,v0.4: motor slides 6 mm toward the wheel to fit the belt over the pulley flanges
+motor_slot_out,3.0,PROVISIONAL,tension travel beyond nominal centre distance
+side_plate_gussets,"[(-86.0, 13.0), (-60.0, 13.0), (-30.0, 6.0), (0.0, 6.0)]",PROVISIONAL,"(x, height); v0.4 run 1 showed taller gussets at x 0/16 cut into the belt path"
+side_plate_rib,9.0,PROVISIONAL,FEA trade study fea/results/iter_*.json
+side_plate_rim,8.0,PROVISIONAL,
+side_plate_root_band,34.0,PROVISIONAL,solid band above the foot flange
+lift_sync_shaft,"goBILDA 2106-4008-0640 (8 mm REX, 64 mm)",MANUFACTURER-SPECIFIED,A1 bars hex-bored on it; B1 bars turn on it in 8.4 mm round bores
+lift_stop_margin_deg,"(1.0, 1.5)",PROVISIONAL,hard stops sit this far beyond the commanded bottom/top angles
+gate_crank_r,30.0,PROVISIONAL,
+gate_link_l,50.0,PROVISIONAL,
+gate_hub_face_y,-72.0,PROVISIONAL,"hub face; crank y -72..-67, link -66.5..-62.5, slab lug -62..-55"
+lift_top_angle,66.8,PROVISIONAL,servo angle at the top of the stroke (plus 3 mm)
+servo_continuous_fraction,0.33,PROVISIONAL,"no manufacturer continuous rating published; 1/3 of stall is a design guideline, not a spec"
+lift_moving_mass,0.042,PROVISIONAL,"printed bars + platform from CAD volume, PETG-CF 1.30 g/cm3, platform at 60 % fill estimate"
+lift_peak_accel,4.0,PROVISIONAL,"m/s2; REQUIRES the software ramp in LiftGate.java (stroke in 0.35 s, trapezoid). Full-speed 0.20 s stroke = about 12 m/s2"
+lift_pivot_friction_factor,1.5,PROVISIONAL,x static torque for 20 printed pivots and the sync shaft; to be measured
+ramp_spring_force,6.0,MEASUREMENT REQUIRED,N at full ramp retraction; spring not yet chosen
+cycle_time_s,1.5,PROVISIONAL,one shot every 1.5 s worst case
+ball_tolerance_studied,1.5,MEASUREMENT REQUIRED,mm on diameter; measure 10 real pieces of each kind

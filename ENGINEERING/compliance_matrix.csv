@@ -1,0 +1,12 @@
+rule,requirement (paraphrased from TU13; confirm wording),Firefly v0.3,verification,status
+R102,Start within 18 in cube,turret top 429 mm; robot not modelled beyond a box,measure whole robot,PASS for turret only
+R105,Expanded 18x24x29 in,turret does not extend,-,PASS
+R301/R303,"COTS mechanisms: not game-specific, max 1 DOF",goBILDA turret 1 DOF; printed roller ring is team-built,inspection,believed OK
+R304,Pre-kickoff designs,references only,sources,OK
+R501,Approved motors,"5203-2402-0019, 5203-2402-0001",check current list,NOT VERIFIED
+R502,"Servo <= 8 W output, <= 4 A stall at 6 V",2000-0025-0002/-0003: 2.5 A stall at 6 V; est. peak output 2.8 W,goBILDA data,PASS (data)
+R503,"<= 8 motors, <= 8 servos",motors: your 8 + 2 unless 2 freed; servos: your 1 + 2 = 3,count,FAIL unless 2 motors freed
+R504,Actuators unmodified,shaft cut is not an actuator,inspection,PASS
+R702,Limelight 3A,aiming,-,OK
+G407,Control <= 4 scoring elements,turret holds 1 on the lift + 1 at the gate; count your intake,drive test,OPEN
+G417,Launching restrictions,scoring only,read exact text,OPEN
