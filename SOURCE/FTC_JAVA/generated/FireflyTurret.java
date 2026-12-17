@@ -18,7 +18,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 /**
  * Firefly turret + flywheel + lift/gate feeder. Call {@link #update()} once per loop.
- * Software limits are a second line of defence only: the printed hard stops (+/-168.1 deg) and the lift slot
+ * Software limits are a second line of defence only: the printed hard stops (+/-164.1 deg) and the lift slot
  * ends are the primary travel protection.
  */
 public class FireflyTurret {

@@ -167,9 +167,13 @@ def plate(face, z0, z1, ch_top=CHAMF, ch_bot=0.0):
     """extrude a 2D (XY) profile from z0 to z1 with 45-degree chamfered top (and optional bottom) edges"""
     h = z1 - z0; parts = []
     zb = z0
-    if ch_bot: parts.append(Pos(0, 0, z0)*extrude(offset(face, -ch_bot, kind=Kind.INTERSECTION), amount=ch_bot, taper=-45)); zb = z0 + ch_bot
+    if ch_bot:
+        try: parts.append(Pos(0, 0, z0)*extrude(offset(face, -ch_bot, kind=Kind.INTERSECTION), amount=ch_bot, taper=-45)); zb = z0 + ch_bot
+        except Exception: zb = z0                       # OCCT offset can fail on some outlines: square bottom edge instead
     parts.append(Pos(0, 0, zb)*extrude(face, amount=(z1 - ch_top) - zb))
-    if ch_top: parts.append(Pos(0, 0, z1 - ch_top)*extrude(face, amount=ch_top, taper=45))
+    if ch_top:
+        try: parts.append(Pos(0, 0, z1 - ch_top)*extrude(face, amount=ch_top, taper=45))
+        except Exception: parts[-1] = Pos(0, 0, zb)*extrude(face, amount=z1 - zb)
     out = parts[0]
     for q in parts[1:]: out = out + q
     return out
@@ -263,12 +267,14 @@ def make_adapter():
         if s > 0:                                                                 # rotation stop + two gussets
             a += box(-12, 12, 86, 92, z1-1, ZR0+6)
             for gx, dx in ((-12, -10), (12, 10)): a += gusset_y(gx, 89.0, z1, dx, ZR0+6-z1-0.5, 6.0)
-        if s < 0:                                                                 # home switch pod: slot from the top
+        if s < 0:                                                                 # home switch pocket: ears against the outer wall
             L, H, T = HOME_SW["L"], HOME_SW["H"], HOME_SW["T"]; zs = z1 - 0.5 - H
-            a += box(-L/2 - 5, L/2 + 5, -HOME_R - T/2 - 3, -HOME_R + T/2 + 3, min(zb, zs - 3), z1)
-            a -= box(-L/2 - 0.3, L/2 + 0.3, -HOME_R - T/2 - 0.3, -HOME_R + T/2 + 0.3, zs, z1 + 1)
+            yo = -MOUNT_W/2 + HOME_WALL                                           # ear face (outer side of the body)
+            a += box(-L/2 - 5, L/2 + 5, -MOUNT_W/2, -SLOT_HALF, min(zb, zs - 2.2), z1)
+            a -= box(-L/2 - 0.3, L/2 + 0.3, yo, yo + T + 0.5, zs, z1 + 1)      # open on the inner side (body sticks out 2 mm)
             for dx in (-HOME_SW["hole"]/2, HOME_SW["hole"]/2):
-                a -= ycyl(dx, zs + H/2, 3.4, -HOME_R - T/2 - 4, -HOME_R + T/2 + 4)      # M3 through, nut on the far side
+                a -= ycyl(dx, zs + HOME_SW["hole_z"], 3.4, -MOUNT_W/2 - 1, yo + 1)
+                a -= Pos(dx, -MOUNT_W/2, zs + HOME_SW["hole_z"])*Rot(-90, 0, 0)*Cone(3.2, 1.7, 1.6, align=(Align.CENTER, Align.CENTER, Align.MIN))  # M3 countersink, nut in the switch ear recess
         for x, y in pts: a -= cyl(x, y, M4C, zb-30, z1+30)
         for x, y in MOUNT_H:
             if y*s > 0: a -= cyl(x, y, INSERT, zb-1, zb+8.5)
@@ -285,6 +291,8 @@ def vendor(pn):
     if pn in VENDOR: return VENDOR[pn]
     os.makedirs("vendor_cad", exist_ok=True); path = f"vendor_cad/{pn}.step"
     try:
+        if not os.path.exists(path) and pn.startswith("REV-"):          # REV: plain .STEP (uppercase extension only)
+            open(path, "wb").write(urllib.request.urlopen(f"https://www.revrobotics.com/content/cad/{pn}.STEP", timeout=60).read())
         if not os.path.exists(path):
             data = urllib.request.urlopen(f"https://www.gobilda.com/content/step_files/{pn}.zip", timeout=60).read()
             z = zipfile.ZipFile(io.BytesIO(data))
@@ -416,13 +424,16 @@ def roller_set():
         b, x, k = station(a); out["brg"] += b; out["axle"] += x; out["bracket"].append(("station", a, k))
     return out
 FUNNEL_H = [(-66.0, -62.0), (-66.0, 62.0)]
-# v0.5 turret homing: REV-31-1462 magnetic limit switch standing on edge in a pod of the RIGHT rail, magnet in a pocket
-# under the stop tab (tab points -Y at turret 0 deg, so home = 0 deg). Trigger 10 mm top / 5 mm side (REV docs).
-HOME_SW = dict(L=p("home_switch_len", 41.5, MEASURE, "REV-31-1462 board length from the REV drawing (verify on STEP)"),
-               H=p("home_switch_w", 22.6, MEASURE), T=p("home_switch_thick", 7.0, MEASURE, "board + components"),
-               hole=p("home_switch_hole_pitch", 32.0, MEASURE, "M3 clearance, along the length"))
-MAG_D, MAG_T = p("home_magnet_d", 10.0, MEASURE, "REV mountable magnet; pocket is press-fit + glue"), p("home_magnet_t", 3.0, MEASURE)
-HOME_R = 84.0                                                      # magnet radius on the stop tab                       # v0.5: funnel posts screw up into base inserts
+# v0.5 turret homing: REV-31-1462 magnetic limit switch in a pocket of the RIGHT rail, sensing face up, magnet in a pocket
+# under the stop tab (tab points -Y at turret 0 deg, so home = 0 deg). Dimensions from the REV STEP + drawing (key_specs.md):
+# body 41.5 x 15 x 17, 2 x M3 ears 32 mm apart on one 41.5 x 15 face, hole centre 7.5 mm above the body bottom; magnet 6 x 5.
+# Trigger: 10 mm from the top face, 5 mm from the side (REV product page).
+HOME_SW = dict(L=p("home_switch_len", 41.5, MFR, "REV-31-1462 STEP/drawing"), H=p("home_switch_h", 15.0, MFR, "REV STEP"),
+               T=p("home_switch_depth", 17.0, MFR, "REV STEP; ear face at one 41.5 x 15 side"),
+               hole=p("home_switch_hole_pitch", 32.0, MFR, "M3 clearance, along the length"), hole_z=7.5)
+MAG_D, MAG_T = p("home_magnet_d", 6.0, MFR, "REV magnet from the STEP; pocket 6.2 + CA glue"), p("home_magnet_t", 5.0, MFR)
+HOME_WALL = 2.25                                                   # outer rail wall left for the countersunk M3 screws
+HOME_R = MOUNT_W/2 - HOME_WALL - HOME_SW["T"]/2                    # switch centre radius = magnet radius (81.7)
 def ring_pockets(face, nodes, rib, rim, rf, keep=None, min_area=80.0):
     """lightening pockets for an arbitrary 2D face: (face inset by rim) - (node bosses + Delaunay ribs + keep)"""
     pts = [(x, y) for x, y, r in nodes]; k = None
@@ -433,17 +444,25 @@ def ring_pockets(face, nodes, rib, rim, rf, keep=None, min_area=80.0):
     for a_, b_ in edges: k += rib2d(pts[a_], pts[b_], rib)
     if keep is not None: k += keep
     out = []
-    for f in (offset(face, -rim, kind=Kind.INTERSECTION) - k).faces():
+    try: inner = offset(face, -rim, kind=Kind.INTERSECTION)
+    except Exception:                                   # OCCT offset fails on some arc-blended outlines: use a 1 mm-chord polygon copy
+        w = face.faces()[0].outer_wire(); n = max(64, int(w.length/1.0))
+        poly = Polygon(*[(q.X, q.Y) for q in (w.position_at(i/n) for i in range(n))], align=None)
+        inner = offset(poly, -rim, kind=Kind.INTERSECTION)
+    for f in (inner - k).faces():
         try: g = offset(offset(f, -rf, kind=Kind.ARC), rf, kind=Kind.ARC)
         except Exception: continue
         out += [h for h in g.faces() if h.area >= min_area]
     return out
 def base_profile():
     sq = Rectangle(2*72, 2*72) if BEARING_MODE == "gobilda" else Circle(104)
-    f = sq + Pos((72 + BASE_X[1])/2, 0)*Rectangle(BASE_X[1] - 72 + 10, 64) if BEARING_MODE == "gobilda" else sq
-    for x, y in MOUNT_H: f += make_hull(f.edges() + disc(x, y, 10).edges()) if False else rib2d((x*0.75, y*0.72), (x, y), 22) + disc(x, y, 10)
+    f = sq + Pos((72 + BASE_X[1])/2 - 2, 0)*Rectangle(BASE_X[1] - 72 + 4, 64) if BEARING_MODE == "gobilda" else sq
+    for x, y in MOUNT_H: f += rib2d((x*0.75, y*0.72), (x, y), 18) + disc(x, y, 8.0)        # lobes stay inside the mount area (|y| <= 92)
     for x, y in FUNNEL_H: f += disc(x, y, 8) + rib2d((x+10, y*0.85), (x, y), 14)
-    return rnd(f, 6, 10)
+    f = rnd(f, 6, 10)
+    if BEARING_MODE != "gobilda":                       # roller disc (R104) is wider than the mount area: trim the sides flat (v0.4 base was +-90)
+        f = f & Pos(MOUNT_CX, 0)*Rectangle(MOUNT_L - 2, MOUNT_W - 4)
+    return f
 def make_base():
     """v0.5: contoured base - race square (goBILDA) or roller disc, motor tongue, four hanger lobes blended in with
     R10 fillets, funnel post lobes; triangulated lightening between race bolts, hanger and transfer inserts; solid
@@ -624,17 +643,18 @@ def make_side_plate(sign, lighten=True):
         for i in range(25): s -= ycyl(*add(e0, (e1[0]-e0[0], e1[1]-e0[1]), i/24), 6.3, *ys)
         s -= ycyl(*add(pin_at(a, 0), N_, 32), M4C, *ys)       # spring anchor
     return single(s)
-LEAD_RUN = p("ramp_lead_run", 18.0, PROV, "v0.5: lead lip sloped back 18 mm (was square to the face): cam ratio 0.94 -> ~0.31, cuts lift torque")
+LEAD_RUN = p("ramp_lead_run", 0.0, PROV, "v0.5: 0 = v0.4 shape; the lead lies below the plate-top clip, so this value does not change the part")
 def make_ramp(off=0.0):
     face = [ramp_contact(-6, off), ramp_contact(70, off)]
     r = prism_xz([face[0], face[1], add(face[1], N_, -6), add(face[0], N_, -6)], -Y0+3, Y0-3)
     lead = [ramp_contact(-6, off), ramp_contact(-22, off), add(ramp_contact(-22 - LEAD_RUN, off), N_, -14), add(ramp_contact(-6, off), N_, -6)]
     r += prism_xz(lead, -Y0+3, Y0-3)                          # v0.3: lead-in that turns away from the wheel
+    # v0.5 audit: everything of this lead below ZR1+1.5 is clipped off, so the printed ramp has no lead lip (v0.3/v0.4 too).
     for s in (-1, 1):
         r += prism_xz([add(ramp_contact(8, off), N_, -3), add(ramp_contact(62, off), N_, -3),
                        add(ramp_contact(62, off), N_, -17), add(ramp_contact(8, off), N_, -17)], *sorted((s*(Y0-13), s*(Y0-1))))
         for a in PIN_A: r -= ycyl(*pin_at(a, off), INSERT, *sorted((s*(Y0-9), s*Y0)))
-    return r & box(-300, 300, -300, 300, ZR1 + 1.5, 500)
+    return r & box(-300, 300, -300, 300, ZR1 + 1.5, 500)       # lip into the bore tried in v0.5 and rejected (collides with the lift, worse cam)
 def make_guard():
     """v0.5: containment channel that follows the wheel at constant clearance (R42-44.4 arc, 15-200 deg) with two
     stiffening lips at the plate faces (kept 0.6 mm inside the brace) and gusseted insert bosses."""
@@ -792,8 +812,9 @@ def lift_sweep(th_hi, step=6.0, grow=1.0):
     return sw
 GATE_BRK_H = [(-10.0, -58.0), (14.0, -58.0)]
 # colour sensor envelope (REV-31-1557 Color Sensor V3): MEASURE/verify against the REV STEP in MANUFACTURERS/key_specs.md
-SENS_W, SENS_H, SENS_D = p("color_sensor_w", 26.0, MEASURE), p("color_sensor_h", 26.0, MEASURE), p("color_sensor_depth", 8.0, MEASURE)
-SENS_HOLE_DY, SENS_WIN, M3TAP = p("color_sensor_hole_spacing", 16.0, MEASURE, "REV 16 mm pattern assumed"), 14.0, 2.5
+SENS_W, SENS_H, SENS_D = p("color_sensor_len", 41.5, MFR, "REV-31-1557 STEP"), p("color_sensor_h", 15.0, MFR), p("color_sensor_depth", 16.8, MFR)
+SENS_HOLE_DY, SENS_WIN_Y, SENS_WIN_Z, M3TAP = p("color_sensor_hole_pitch", 32.0, MFR, "2 x M3 along the length"), 18.0, 10.0, 2.5   # lens 15.9 x 7.9
+SENS_PAD_X = 44.0                                                # pad starts inside the tube wall so it is fused over its full width
 SENS_Z = FLOOR + 22.0                                            # looks at the lower half of a seated POLLEN and NECTAR                   # v0.4: gate servo bracket screws (under the flange)
 def make_transfer_frame(th_hi):
     """v0.5: central transfer housing, REVOLVED: 3 mm tube blended into the base flange (R8) and the floor flange (R6),
@@ -816,9 +837,10 @@ def make_transfer_frame(th_hi):
     for x, y in XFER_H: t -= cyl(x, y, M4C, -99, 0) + cyl(x, y, 8, -99, zt)
     t -= box(FLOOR_OPEN[0], FLOOR_OPEN[1], -FLOOR_OPEN[2], FLOOR_OPEN[2], FLOOR-10, FLOOR+1)
     # colour sensor (REV-31-1557) window and mount pad on the +X wall, looking at the seated piece
-    t += box(ro - 1, ro + 4, -SENS_W/2 - 4, SENS_W/2 + 4, SENS_Z - SENS_H/2 - 4, SENS_Z + SENS_H/2 + 4)
-    t -= box(ri - 1, ro + 5, -SENS_WIN/2, SENS_WIN/2, SENS_Z - SENS_WIN/2, SENS_Z + SENS_WIN/2)
-    for dy in (-SENS_HOLE_DY/2, SENS_HOLE_DY/2): t -= xcyl(dy, SENS_Z, M3TAP, ro - 2, ro + 5)
+    pad = box(SENS_PAD_X, ro + 4, -SENS_W/2 - 3, SENS_W/2 + 3, SENS_Z - SENS_H/2 - 3, SENS_Z + SENS_H/2 + 3)
+    t += pad - cyl(0, 0, ri, SENS_Z - 20, SENS_Z + 20)
+    t -= box(ri - 3, ro + 5, -SENS_WIN_Y/2, SENS_WIN_Y/2, SENS_Z - SENS_WIN_Z/2, SENS_Z + SENS_WIN_Z/2)
+    for dy in (-SENS_HOLE_DY/2, SENS_HOLE_DY/2): t -= xcyl(dy, SENS_Z, M3TAP, SENS_PAD_X + 2, ro + 5)
     return single(t)
 # ---- v0.4 gate: servo -> 1908 hub -> printed crank -> printed link -> slab. Every pin axis is along Y (v0.3 had
 # the slab lug bored along X while the link was bored along Y, so it could not be assembled).
@@ -971,7 +993,7 @@ def feed_sim(name, phi, x_start):
             for k in range(0, int(RAMP_FLOAT/0.5) + 1):
                 if all(circle_poly_pen((xh, z), r, q) <= 0.05 for q in ramp_polys(k*0.5)): off_needed = k*0.5; break
         if off_needed is None: return dict(ok=False, why=f"ramp jam at z={z:.0f}", z=z, xh=xh, off=None, bore=worst_bore)
-        max_off = max(max_off, off_needed); dodz = max(dodz, off_needed - prev_off); prev_off = off_needed   # 1 mm z steps
+        log.append((z, off_needed)); max_off = max(max_off, off_needed); dodz = max(dodz, off_needed - prev_off); prev_off = off_needed   # 1 mm z steps
         for nm, ob in HEAD_OBS:
             pen = (r + ob[1] - math.dist((xh, z), ob[0])) if isinstance(ob, tuple) else circle_poly_pen((xh, z), r, ob)
             if pen > 0.3: return dict(ok=False, why=f"hits {nm} at z={z:.0f}", z=z, xh=xh, off=max_off, bore=worst_bore)
@@ -982,7 +1004,7 @@ def feed_sim(name, phi, x_start):
         if bp[0] > 0.5: return dict(ok=False, why=f"rubs {bp[1]} {bp[0]:.1f} mm", z=z, xh=xh, off=max_off, bore=worst_bore)
         comp = r + WHEEL_D/2 - math.dist((xh, z), WC)
         if comp >= ENGAGE:
-            return dict(ok=True, why="wheel engaged", z=z, xh=xh, off=max_off, bore=worst_bore, plat=z - r, dodz=dodz)
+            return dict(ok=True, why="wheel engaged", z=z, xh=xh, off=max_off, bore=worst_bore, plat=z - r, dodz=dodz, log=log)
     return dict(ok=False, why="never reached the wheel", z=z, xh=xh, off=max_off, bore=worst_bore)
 FEED = {}
 for bn in BALLS:
@@ -993,9 +1015,10 @@ PLAT_NEEDED = max(v.get("plat", -999) for v in FEED.values() if v["ok"]) if any(
 TH_HI = p("lift_top_angle", round(th_for_top(PLAT_NEEDED + 3.0), 1), PROV, "servo angle at the top of the stroke (plus 3 mm)")
 XFER = dict(transfer_frame=make_transfer_frame(TH_HI), lift_frame=make_lift_frame(TH_HI), transfer_funnel=make_funnel(), gate_servo_bracket=make_gate_servo_bracket())
 
-# v0.5 sensors (envelopes from the REV drawings until the REV STEP files are verified - see MANUFACTURERS/key_specs.md)
+# v0.5 sensors: envelopes = REV STEP bounding boxes (MANUFACTURERS/key_specs.md); the REV STEP itself goes in the FULL_DETAIL export
 _ro = TUBE_ID/2 + TUBE_WALL
-SENSORS = dict(home_switch_REV_31_1462=box(-HOME_SW["L"]/2, HOME_SW["L"]/2, -HOME_R - HOME_SW["T"]/2, -HOME_R + HOME_SW["T"]/2,
+_yo = -MOUNT_W/2 + HOME_WALL
+SENSORS = dict(home_switch_REV_31_1462=box(-HOME_SW["L"]/2, HOME_SW["L"]/2, _yo, _yo + HOME_SW["T"],
                                            PLATFORM_Z - T0 - 0.5 - HOME_SW["H"], PLATFORM_Z - T0 - 0.5),
                color_sensor_REV_31_1557=box(_ro + 4, _ro + 4 + SENS_D, -SENS_W/2, SENS_W/2, SENS_Z - SENS_H/2, SENS_Z + SENS_H/2))
 # %% CELL 8: assemblies
@@ -1096,8 +1119,10 @@ def build_registry():
     for x, y in GATE_BRK_H: hw(M4[12], "M4 SHCS gate servo bracket to tube flange (insert)", ax(x, y, FLOOR-10+1.5, "+z"))
     for x, y in XFER_H: hw(M4[16], "M4 SHCS transfer frame to base (insert)", ax(x, y, -BASE_T-4, "+z"))
     for x, y in FUNNEL_H: hw(M4[16], "M4 SHCS funnel post to base (insert)", ax(x, y, -19.0, "+z"))
-    hw("REV-31-1462", "REV Magnetic Limit Switch (turret home), with its magnet in the stop-tab pocket", group="stat", src="REV", note="mount from REV drawing; STEP verification pending")
-    hw("REV-31-1557", "REV Color Sensor V3 (piece presence at the seat, I2C)", group="stat", src="REV", note="envelope 26x26x8 MEASURE")
+    hw("REV-31-1462", "REV Magnetic Limit Switch (turret home), with its magnet in the stop-tab pocket", Pos(0, -MOUNT_W/2 + HOME_WALL, PLATFORM_Z - T0 - 0.5 - HOME_SW["H"] - 12.5),
+       group="stat", src="REV", note="REV STEP placed (body); magnet 6 x 5 pressed into the rotating plate")
+    hw("REV-31-1557", "REV Color Sensor V3 (piece presence at the seat, I2C)", Pos(TUBE_ID/2 + TUBE_WALL + 4, 0, SENS_Z)*Rot(0, 0, -90),
+       group="stat", src="REV", note="REV STEP placed; window (y=0 face) looks through the tube")
     for k in range(2): hw("M3 x 16 SHCS + M3 nut (generic, supplier TBD)", "home switch to rail pod", group="stat", note="awaiting selection")
     for k in range(2): hw("M3 x 8 SHCS (generic, supplier TBD)", "colour sensor to housing pad (threads into printed 2.5 mm hole; heat-set M3 insert alternative)", group="stat", note="awaiting selection")
     for x, y in LIFT_POSTS: hw(M4[25] if False else M4[40], "M4 SHCS lift post to tube floor (insert) - length from post height", ax(x, y, LIFT_ZB-24, "+z"))
@@ -1127,7 +1152,10 @@ def build_registry():
     return HW
 build_registry()
 def _hw_shape(pn):
-    v = vendor(pn) if pn[:4].isdigit() else None
+    if pn == "REV-31-1462":                                   # STEP holds the switch body (z 12.5..27.5) and the magnet tab: body only
+        v = vendor(pn)
+        return None if v is None else Compound([q for q in v.solids() if q.bounding_box().min.Z > 10.0])
+    v = vendor(pn) if (pn[:4].isdigit() or pn.startswith("REV-")) else None
     return v
 def hardware_detail():
     """full-detail compounds (vendor STEP) for every registry item that has a placement"""
@@ -1332,7 +1360,20 @@ def _face_dodz():
     pts = [(ramp_contact(-6), ramp_contact(70)), (ramp_contact(-22), ramp_contact(-6)),
            (add(ramp_contact(-22 - LEAD_RUN), N_, -14), ramp_contact(-22))]
     return max(abs(b_[0]-a_[0])/math.dist(a_, b_) for a_, b_ in pts)
-DODZ = _face_dodz()
+DODZ_FACES = _face_dodz()
+def _feed_slope(name):
+    """retraction per mm of lift from the feed model of the real ramp outline (4 mm moving window, worst case over all
+    start positions and turret angles): replaces the face-normal estimate, which counted lip faces the part did not have"""
+    best = {}
+    for (bn, x0, ph), v in FEED.items():
+        if bn != name or not v.get("ok") or not v.get("log"): continue
+        L = v["log"]
+        for i in range(len(L) - 4):
+            k = round(L[i][0]); sl = (L[i+4][1] - L[i][1])/(L[i+4][0] - L[i][0])
+            best[k] = max(best.get(k, 0.0), sl)
+    return best
+SLOPE = {bn: _feed_slope(bn) for bn in BALLS}
+DODZ = max(max(v.values(), default=0.0) for v in SLOPE.values())
 def lift_torque_profile():
     rows = []; feed_ok = [v for k, v in FEED.items() if v["ok"]]
     for i in range(21):
@@ -1340,8 +1381,10 @@ def lift_torque_profile():
         dzdth = LIFT_N*LIFT_L*math.cos(t)/1000.0                     # m per rad at the driven joint
         w = (BALL_MASS + LIFT_MOVING_KG)*(9.81 + ACC)
         # ramp: retraction off(z) from the feed model; virtual work F_v = F_spring(off) * d(off)/dz (worst case NECTAR)
-        z = plat_top(th_) + BALLS["NECTAR"]/2
-        cam = RAMP_SPRING*DODZ if z > ZR1 else 0.0                      # worst ramp retraction per mm of lift, from the feed model
+        cam = 0.0
+        for bn in BALLS:                                                # spring force x simulated retraction rate at this lift height
+            zc = round(plat_top(th_) + BALLS[bn]/2)
+            cam = max(cam, RAMP_SPRING*max([SLOPE[bn].get(zc + d, 0.0) for d in (-2, -1, 0, 1, 2)]))
         tq = (w + cam)*dzdth*MU                                         # N m
         rows.append((round(th_, 1), round(plat_top(th_), 1), round(tq/0.0981, 2), round(w, 2), round(cam, 2), round(dzdth*1000, 1)))
     return rows
@@ -1351,7 +1394,7 @@ check(f"lift servo torque vs continuous guideline (21.6 kg-cm stall x 0.33) incl
       tq_peak <= SERVO_STALL_KGCM*SERVO_CONT_FRAC, f"peak {tq_peak:.1f} kg-cm at {max(LIFT_TQ, key=lambda r: r[2])[0]} deg; "
       f"guideline {SERVO_STALL_KGCM*SERVO_CONT_FRAC:.1f}; stall margin {SERVO_STALL_KGCM/tq_peak:.1f}x", "calc")
 RAMP_MAX = min((SERVO_STALL_KGCM*SERVO_CONT_FRAC*0.0981/MU/(r[5]/1000.0) - r[3])/max(DODZ, 1e-3) for r in LIFT_TQ if r[4] > 0)
-check("ramp cam ratio used (retraction per mm of lift)", True, f"{DODZ:.2f} mm/mm from the ramp face normals", "calc", info=True)
+check("ramp cam ratio used (retraction per mm of lift)", True, f"{DODZ:.2f} mm/mm peak (4 mm window) from the feed simulation of the real ramp outline; face-normal estimate {DODZ_FACES:.2f} (v0.4 method, counted clipped faces)", "calc", info=True)
 check("largest ramp spring force the lift can push through anywhere in the ramp zone (continuous guideline)", True, f"{RAMP_MAX:.1f} N - CONFLICT: the spring also has to hold the squeeze during the shot (force not yet known); see report section Lift vs ramp", "calc", info=True)
 CYCLE_S = p("cycle_time_s", 1.5, PROV, "one shot every 1.5 s worst case")
 duty = 2*(TH_HI - TH_LO)/60*0.20/CYCLE_S

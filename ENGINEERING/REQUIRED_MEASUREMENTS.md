@@ -1,4 +1,4 @@
-# Measurements needed (v0.4) - send together
+# Measurements needed (v0.5) - send together
 
 Nothing permanent should be cut or drilled on the robot from the provisional geometry. The adapter rails bolt into your existing platform holes; until M3/M14 arrive the rail holes are placeholders (ROBOT_HOLES, MEASUREMENT REQUIRED).
 
@@ -15,7 +15,11 @@ Nothing permanent should be cut or drilled on the robot from the provisional geo
 | M9 | Printer, nozzle, filaments | print plan | photo | Important | materials |
 | M10 | goBILDA parts already owned | BOM | list | Important | cost |
 | M11 (new) | Platform plate thickness and fastener type under the rails | rail-to-robot screw length (BOM line marked OPEN) | calipers | Yes | mount |
-| M12 (new) | Force to push a POLLEN and a NECTAR through the pinch by hand (luggage scale on the piece, wheel locked) | decides the ramp spring - the open lift-vs-ramp conflict | luggage scale | Yes | ramp spring, lift torque |
+| M12 | Force to push a POLLEN and a NECTAR through the pinch by hand (luggage scale on the piece, wheel locked) | ramp spring rate (v0.5 calc passes with a 6 N spring; confirm) | luggage scale | Yes | ramp spring, lift torque |
 | M13 (new) | Gecko wheel radial stiffness: force for 3.5 mm compression | squeeze force -> plate and bearing loads (FEA assumed 30 N per side) | luggage scale + calipers | Important | FEA LC1 |
 | M14 (new) | Where cables can run from the turret to the hub (path length, anchor points) | cable loop and snag risk | photo | Important | FMEA F10 |
 | M15 (new) | Servo PWM range of your 2000-0025-0002/-0003 (programmer or test) | servo angle constants in FireflyTurret.java | servo programmer / sweep test | Yes | lift and gate positions |
+| M16 (v0.5) | REV magnetic limit switch: board length/width/thickness, hole pitch, sensor-IC position; trigger distance with the REV magnet edge-on | rail pod fit and home trigger (dims ASSUMED 41.5 x 22.6 x 7, 32 mm pitch) | calipers + test with a ruler | Yes | homing |
+| M17 (v0.5) | REV magnet diameter and thickness | stop-tab pocket (ASSUMED 10 x 3) | calipers | Yes | homing |
+| M18 (v0.5) | REV Color Sensor V3: outline, hole spacing, sensor window position | tube pad + window (ASSUMED 26 x 26, 16 mm holes) | calipers | Yes | piece detection |
+| M19 (v0.5) | Do POLLEN and NECTAR arrive in random order from your intake, and can they touch? | decides whether a compliant gate link (needs ~2 mm width) is required | watch the intake | Yes | double feed (OPEN) |

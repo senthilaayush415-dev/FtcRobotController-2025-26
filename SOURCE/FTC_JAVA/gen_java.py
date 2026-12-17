@@ -31,16 +31,19 @@ public final class FireflyConstants {{
     public static final String LIFT_SERVO = "lift";              // 2000-0025-0002 (torque)
     public static final String GATE_SERVO = "gate";              // 2000-0025-0003 (speed)
     public static final String HOME_SWITCH = "turretHome";       // REV-31-1462 magnetic limit switch, digital port
-    public static final String PIECE_SENSOR = "pieceSensor";     // REV-31-1557 Color Sensor V3, I2C
+    public static final String PIECE_SENSOR = "pieceSensor";     // REV-31-1557 Color Sensor V3, I2C bus device (address 0x52, fixed), configure as "REV Color Sensor V3"
 
     // ---- turret (from CAD)
-    public static final double TURRET_MOTOR_CPR = {TURRET_MOTOR_CPR};   // goBILDA: ((1+46/17)*(1+46/11))*28 at the output shaft
+    public static final double TURRET_MOTOR_CPR = {TURRET_MOTOR_CPR};   // 537.7 PPR at the output shaft (goBILDA spec sheet 5203-2402-0019)
     public static final double TURRET_RATIO = {TURRET_RATIO:.4f};          // turret deg per motor deg = 1/ratio; VERIFY gear count on the delivered turret
-    public static final double TURRET_TICKS_PER_DEG = TURRET_MOTOR_CPR * TURRET_RATIO / 360.0;
+    public static final double TURRET_TICKS_PER_DEG = TURRET_MOTOR_CPR * TURRET_RATIO / 360.0;   // 537.7 x 2.75 / 360 = 4.107 (goBILDA mode)
     public static final double HARD_STOP_DEG = {hard_stop:.1f};            // printed stop on the left rail (CAD)
     public static final double SOFT_LIMIT_DEG = {ri["soft_limit"]};             // hard stop - 5 deg (CAD)
-    public static final double HOME_SWITCH_DEG = 0.0;                 // turret angle where the magnet passes the switch; VERIFY after assembly
-    public static final boolean HOME_SWITCH_ACTIVE_LOW = true;        // REV spec: active-low digital output (getState()==false when a magnet is present)
+    public static final double HOME_SWITCH_DEG = 0.0;                 // v0.5 CAD: magnet under the stop tab, switch in the right rail -> home = 0 deg; VERIFY after assembly
+    public static final boolean HOME_SWITCH_ACTIVE_LOW = true;        // REV-31-1462: active-low (getState()==false when a magnet is present)
+    // REV-31-1462 triggers at about 10 mm from the top face / 5 mm from the side with the REV magnet and has about 5 mm of
+    // hysteresis (product page). The switch therefore turns ON and OFF at different turret angles; homing always approaches
+    // from the same side (seek -> back off -> slow re-approach) so the hysteresis does not shift the zero.
 
     // ---- homing
     public static final double HOME_SEEK_POWER = 0.20;
@@ -69,17 +72,29 @@ public final class FireflyConstants {{
     public static final double GATE_MOVE_S = 0.25;
 
     // ---- servo calibration (VERIFY all; see README calibration procedure)
-    public static final double SERVO_PWM_MIN_US = 500.0;              // goBILDA 2000 series full range 500-2500 us - VERIFY with a servo programmer
-    public static final double SERVO_PWM_MAX_US = 2500.0;
-    public static final double SERVO_RANGE_DEG = 300.0;               // degrees across SERVO_PWM_MIN..MAX - VERIFY
+    // 2000-0025-0002 (lift): 500-2500 us, 0.150 deg/us -> 300 deg (goBILDA product page, documented)
+    public static final double LIFT_PWM_MIN_US = 500.0;
+    public static final double LIFT_PWM_MAX_US = 2500.0;
+    public static final double LIFT_SERVO_RANGE_DEG = 300.0;
+    // 2000-0025-0003 (gate): ASSUMED identical to the 25-2 (its product page could not be fetched) - VERIFY
+    public static final double GATE_PWM_MIN_US = 500.0;
+    public static final double GATE_PWM_MAX_US = 2500.0;
+    public static final double GATE_SERVO_RANGE_DEG = 300.0;
     public static final double LIFT_SERVO_POS_AT_LOW = 0.50;          // servo position (0..1) with the platform flush to the seat floor - SET AT ASSEMBLY
     public static final double LIFT_SERVO_DIR = 1.0;                  // +1 or -1 depending on mounting side - VERIFY
     public static final double GATE_SERVO_POS_AT_ZERO = 0.50;         // position with the crank horizontal (crank angle 0) - SET AT ASSEMBLY
     public static final double GATE_SERVO_DIR = 1.0;                  // VERIFY
 
     // ---- piece sensor interlock
-    public static final double PIECE_PRESENT_MM = 40.0;               // distance below which a piece is over the slab - VERIFY with real pieces
-    public static final double PIECE_SENSOR_MAX_VALID_MM = 200.0;     // readings above this are treated as "no piece"
+    // REV Color Sensor V3 proximity range is 1-10 cm (REV); outside it the reading is not meaningful.
+    public static final double PIECE_SENSOR_MIN_VALID_MM = 10.0;
+    public static final double PIECE_SENSOR_MAX_VALID_MM = 100.0;
+    public static final double PIECE_PRESENT_MM = 40.0;               // VERIFY: placeholder; set from logged readings with and without each piece
+    public static final float COLOR_SENSOR_GAIN = 2.0f;               // VERIFY: raise until a seated piece reads well inside 0..1
+    // colour classification: NO thresholds are known yet. Leave NaN until measured (TEST_PLAN S1); classifyPiece() then
+    // returns UNKNOWN instead of guessing. Fill in hue ranges (deg) measured on real POLLEN / NECTAR pieces.
+    public static final double POLLEN_HUE_MIN = Double.NaN, POLLEN_HUE_MAX = Double.NaN;
+    public static final double NECTAR_HUE_MIN = Double.NaN, NECTAR_HUE_MAX = Double.NaN;
 
     // ---- flywheel
     public static final double FLY_TICKS_PER_REV = 28.0;              // 6000 rpm 1:1 motor
@@ -97,6 +112,9 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.DistanceSensor;
+import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
+import com.qualcomm.robotcore.hardware.NormalizedRGBA;
+import android.graphics.Color;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
@@ -115,11 +133,13 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 public class FireflyTurret {{
     public enum HomeState {{ IDLE, SEEK_SWITCH, BACKOFF, SEEK_STOP, DONE, FAULT }}
     public enum FeedState {{ IDLE, CLOSE_GATE, RISE, HOLD, LOWER, OPEN_GATE }}
+    public enum Piece {{ NONE, POLLEN, NECTAR, UNKNOWN }}
 
     private final DcMotorEx turret, flywheel;
     private final ServoImplEx lift, gate;
     private final DigitalChannel home;
     private final DistanceSensor piece;
+    private final NormalizedColorSensor pieceColor;
 
     private HomeState homeState = HomeState.IDLE;
     private FeedState feedState = FeedState.IDLE;
@@ -139,11 +159,12 @@ public class FireflyTurret {{
         gate = hw.get(ServoImplEx.class, GATE_SERVO);
         home = hw.get(DigitalChannel.class, HOME_SWITCH);
         piece = hw.get(DistanceSensor.class, PIECE_SENSOR);   // REV Color Sensor V3 implements DistanceSensor
+        pieceColor = hw.get(NormalizedColorSensor.class, PIECE_SENSOR);   // ... and NormalizedColorSensor (same device)
+        pieceColor.setGain(COLOR_SENSOR_GAIN);
 
         home.setMode(DigitalChannel.Mode.INPUT);
-        PwmControl.PwmRange range = new PwmControl.PwmRange(SERVO_PWM_MIN_US, SERVO_PWM_MAX_US);
-        lift.setPwmRange(range);
-        gate.setPwmRange(range);
+        lift.setPwmRange(new PwmControl.PwmRange(LIFT_PWM_MIN_US, LIFT_PWM_MAX_US));
+        gate.setPwmRange(new PwmControl.PwmRange(GATE_PWM_MIN_US, GATE_PWM_MAX_US));
 
         turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         turret.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -157,16 +178,16 @@ public class FireflyTurret {{
 
     // ------------------------------------------------------------------ servos
     /** maps a mechanism angle to servo position about the calibrated zero */
-    private static double servoPos(double deltaDeg, double posAtZero, double dir) {{
-        return Range.clip(posAtZero + dir * deltaDeg / SERVO_RANGE_DEG, 0.0, 1.0);
+    private static double servoPos(double deltaDeg, double posAtZero, double dir, double rangeDeg) {{
+        return Range.clip(posAtZero + dir * deltaDeg / rangeDeg, 0.0, 1.0);
     }}
     public void setLiftDeg(double scissorDeg) {{
         double d = Range.clip(scissorDeg, LIFT_LOW_DEG, LIFT_HIGH_DEG);
-        lift.setPosition(servoPos(d - LIFT_LOW_DEG, LIFT_SERVO_POS_AT_LOW, LIFT_SERVO_DIR));
+        lift.setPosition(servoPos(d - LIFT_LOW_DEG, LIFT_SERVO_POS_AT_LOW, LIFT_SERVO_DIR, LIFT_SERVO_RANGE_DEG));
     }}
     public void setGateDeg(double crankDeg) {{
         double d = Range.clip(crankDeg, GATE_OPEN_DEG, GATE_CLOSED_DEG);
-        gate.setPosition(servoPos(d, GATE_SERVO_POS_AT_ZERO, GATE_SERVO_DIR));
+        gate.setPosition(servoPos(d, GATE_SERVO_POS_AT_ZERO, GATE_SERVO_DIR, GATE_SERVO_RANGE_DEG));
     }}
 
     // ------------------------------------------------------------------ sensors
@@ -174,7 +195,22 @@ public class FireflyTurret {{
     public double pieceDistanceMm() {{ return piece.getDistance(DistanceUnit.MM); }}
     public boolean pieceOverSlab() {{
         double d = pieceDistanceMm();
-        return !Double.isNaN(d) && d < PIECE_PRESENT_MM && d < PIECE_SENSOR_MAX_VALID_MM;
+        return !Double.isNaN(d) && d >= PIECE_SENSOR_MIN_VALID_MM && d <= PIECE_SENSOR_MAX_VALID_MM && d < PIECE_PRESENT_MM;
+    }}
+    /** hue in degrees (0..360) of the normalized reading; for logging and for setting the thresholds */
+    public double pieceHueDeg() {{
+        NormalizedRGBA c = pieceColor.getNormalizedColors();
+        float[] hsv = new float[3];
+        Color.colorToHSV(c.toColor(), hsv);
+        return hsv[0];
+    }}
+    /** stub: returns UNKNOWN until the hue thresholds have been measured (they are NaN by default) */
+    public Piece classifyPiece() {{
+        if (!pieceOverSlab()) return Piece.NONE;
+        double h = pieceHueDeg();
+        if (!Double.isNaN(POLLEN_HUE_MIN) && h >= POLLEN_HUE_MIN && h <= POLLEN_HUE_MAX) return Piece.POLLEN;
+        if (!Double.isNaN(NECTAR_HUE_MIN) && h >= NECTAR_HUE_MIN && h <= NECTAR_HUE_MAX) return Piece.NECTAR;
+        return Piece.UNKNOWN;
     }}
 
     // ------------------------------------------------------------------ turret
@@ -330,7 +366,7 @@ public class FireflyTurret {{
         t.addData("home", "%s switch=%s", homeState, homeSwitchActive());
         t.addData("turret", "%.1f deg -> %.1f  %.2f A", angleDeg(), turretTargetDeg, turret.getCurrent(CurrentUnit.AMPS));
         t.addData("flywheel", "%.0f / %.0f rpm", wheelRpm(), flyTargetRpm);
-        t.addData("feed", "%s  piece %.0f mm", feedState, pieceDistanceMm());
+        t.addData("feed", "%s  piece %.0f mm  hue %.0f  class %s", feedState, pieceDistanceMm(), pieceHueDeg(), classifyPiece());
         t.addData("FAULT", fault.isEmpty() ? "none" : fault);
     }}
 }}

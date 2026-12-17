@@ -1,0 +1,29 @@
+part,material,nozzle,nozzle_C,bed_C,layer_mm,walls,top_bottom_layers,infill_pct,infill,bbox_mm,fits_P2S,watertight,volume_cm3,mass_est_g,notes
+base_plate,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,35,gyroid,200 x 184 x 8,True,True,101.7,79.0,print flat
+belt_cover,PETG HF,0.4,240,70,0.2,3,5,15,gyroid,215 x 68 x 19,True,True,35.0,27.0,open side down
+brace_rear,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,40,gyroid,12 x 12 x 106,True,True,10.1,8.0,
+brace_top,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,40,gyroid,12 x 12 x 106,True,True,10.1,8.0,
+cable_anchor_base,PETG HF,0.4,240,70,0.2,3,5,25,gyroid,22 x 12 x 14,True,True,2.7,2.0,
+floating_ramp,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,30,gyroid,39 x 72 x 104,True,True,59.3,46.0,ramp face up (layer lines across feed direction)
+gate_crank,PAHT-CF,0.4 hardened steel; textured PEI + glue,290,100,0.16,4,5,60,gyroid,34 x 54 x 5,True,True,5.4,4.0,dry 80 C 12 h; spline bore reamed
+gate_link,PAHT-CF,0.4 hardened steel; textured PEI + glue,290,100,0.16,4,5,60,gyroid,11 x 61 x 4,True,True,1.9,2.0,dry 80 C 12 h; print flat
+gate_servo_bracket,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,40,gyroid,96 x 38 x 98,True,True,23.7,18.0,
+gate_slab,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,40,gyroid,70 x 116 x 7,True,True,26.4,21.0,wear face up
+lift_bar_x12,PAHT-CF,0.4 hardened steel; textured PEI + glue,290,100,0.16,4,5,60,gyroid,60 x 10 x 4,True,True,1.9,1.0,dry 80 C 12 h; print on edge so pin holes are in-plane
+lift_frame,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,40,gyroid,92 x 100 x 50,True,True,77.7,61.0,
+lift_platform,PETG HF,0.4,240,70,0.2,3,5,25,gyroid,66 x 48 x 16,True,True,10.7,8.0,cradle face up for a smooth contact surface
+lift_sync_collar_x2,PAHT-CF,0.4 hardened steel; textured PEI + glue,290,100,0.16,4,5,60,gyroid,14 x 14 x 3,True,True,0.3,0.0,dry 80 C 12 h
+mount_rail_left,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,40,gyroid,203 x 17 x 27,True,True,42.4,33.0,print upright as modelled (box section closes with bridges <=10 mm)
+mount_rail_right,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,40,gyroid,203 x 17 x 26,True,True,45.3,35.0,print upright as modelled (box section closes with bridges <=10 mm)
+mount_spacer_1,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,40,gyroid,12 x 12 x 9,True,True,0.9,1.0,
+mount_spacer_2,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,40,gyroid,12 x 12 x 9,True,True,0.9,1.0,
+mount_spacer_3,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,40,gyroid,12 x 12 x 9,True,True,0.9,1.0,
+mount_spacer_4,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,40,gyroid,12 x 12 x 9,True,True,0.9,1.0,
+pinion_guard,PETG-CF,0.4 hardened steel,250,70,0.2,3,5,30,gyroid,41 x 79 x 24,True,True,8.1,6.0,
+rotating_plate,PETG-CF,0.4 hardened steel,250,70,0.2,5,5,40,gyroid,168 x 176 x 10,True,True,93.9,73.0,"print flat, top up; magnet pocket faces bed: pause not needed (press-fit after)"
+shooter_guard,PAHT-CF,0.4 hardened steel; textured PEI + glue,290,100,0.2,4,5,40,gyroid,101 x 63 x 106,True,True,39.7,31.0,containment part: impact
+side_plate_motor,PETG-CF,0.4 hardened steel,250,70,0.2,5,5,40,gyroid,242 x 88 x 23,True,True,117.0,91.0,print flat on outer face; shaft bores reamed to size
+side_plate_plain,PETG-CF,0.4 hardened steel,250,70,0.2,5,5,40,gyroid,232 x 88 x 23,True,True,110.1,86.0,print flat on outer face; shaft bores reamed to size
+spacer_ring,PETG-CF,0.4 hardened steel,250,70,0.2,5,5,50,gyroid,140 x 140 x 10,True,True,46.1,36.0,print flat; clamp pads are compression loaded
+transfer_frame,PETG-CF,0.4 hardened steel,250,70,0.2,4,5,30,gyroid,153 x 160 x 96,True,True,143.8,112.0,"print top flange down, tree supports only in the gate window"
+transfer_funnel,PETG HF,0.4,240,70,0.24,3,5,15,gyroid,158 x 242 x 158,True,True,174.0,133.0,print upright; low load
