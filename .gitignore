@@ -7,3 +7,5 @@ vendor_cad/
 *.npz
 *FULL_VENDOR_DETAIL*.step
 __pycache__/
+MANUFACTURERS/cad_cache/
+MANUFACTURERS/dl/

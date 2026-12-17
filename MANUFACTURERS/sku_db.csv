@@ -1,0 +1,2 @@
+manufacturer,sku,product_name,official_url,cad_filename,cad_source,sha256,bbox_mm,solids,main_axes,mounting_pattern,shaft_interface,qty_v04,price,availability,verified_date,notes
+goBILDA,3208-0004-0001,,,3208-0004-0001.step,manufacturer STEP (https://www.gobilda.com/content/step_files/3208-0004-0001.zip),88ae0b27f8776d5b,"194.38x144.00x20.00 min(-72.00,-72.00,-0.00)",82,"Z,X",,,,,,2026-12-17,
