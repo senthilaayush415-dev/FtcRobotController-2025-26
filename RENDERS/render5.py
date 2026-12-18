@@ -235,7 +235,7 @@ for vi, kind, fn, t in ((2, "front", "02_front.png", "front view (-Y)"), (3, "re
     if vi in VIEWS: render(base, out(fn), f"Firefly turret - {t}", kind, 1.3)
 
 if 6 in VIEWS:   # exploded with numbered balloons
-    def offset(n, g):
+    def _xoffset(n, g):
         if g == "rot":
             if any(t in n for t in ("spacer_ring", "ring_and_inner")): return (0, 0, 40)
             if "rotating_plate" in n: return (0, 0, 80)
@@ -253,7 +253,7 @@ if 6 in VIEWS:   # exploded with numbered balloons
     for n, s, g in base:
         m = mesh(n, s)
         if m is None: continue
-        m = m.translate(offset(n, g), inplace=False)
+        m = m.translate(_xoffset(n, g), inplace=False)
         add_part(p, n, m)
         key = n.split("_x")[0]
         if key in seen: continue

@@ -1,0 +1,257 @@
+[
+[
+1,
+"spacer_ring",
+"printed PETG-CF"
+],
+[
+2,
+"rotating_plate",
+"printed PETG-CF"
+],
+[
+3,
+"side_plate_motor",
+"printed PETG-CF"
+],
+[
+4,
+"side_plate_plain",
+"printed PETG-CF"
+],
+[
+5,
+"shooter_guard",
+"printed PETG-CF"
+],
+[
+6,
+"brace_rear",
+"metal hardware"
+],
+[
+7,
+"brace_top",
+"metal hardware"
+],
+[
+8,
+"belt_cover",
+"printed PETG-CF"
+],
+[
+9,
+"floating_ramp",
+"printed, moving / accent"
+],
+[
+10,
+"gobilda_ring_and_inner_race",
+"metal hardware"
+],
+[
+11,
+"compliant_wheels",
+"Gecko wheel"
+],
+[
+12,
+"wheel_hubs_1309",
+"metal hardware"
+],
+[
+13,
+"wheel_shaft_2106",
+"metal hardware"
+],
+[
+14,
+"shooter_motor",
+"goBILDA motor"
+],
+[
+15,
+"pulley_motor_3417_16T",
+"goBILDA motor"
+],
+[
+16,
+"pulley_wheel_3417_24T",
+"Gecko wheel"
+],
+[
+17,
+"shaft_bearings_1611",
+"metal hardware"
+],
+[
+18,
+"shaft_eclip",
+"metal hardware"
+],
+[
+19,
+"base_plate",
+"printed PETG-CF"
+],
+[
+20,
+"mount_spacer_1",
+"printed PETG-CF"
+],
+[
+21,
+"mount_spacer_2",
+"printed PETG-CF"
+],
+[
+22,
+"mount_spacer_3",
+"printed PETG-CF"
+],
+[
+23,
+"mount_spacer_4",
+"printed PETG-CF"
+],
+[
+24,
+"pinion_guard",
+"metal hardware"
+],
+[
+25,
+"mount_rail_right",
+"printed PETG-CF"
+],
+[
+26,
+"mount_rail_left",
+"printed PETG-CF"
+],
+[
+27,
+"cable_anchor_base",
+"printed PETG-CF"
+],
+[
+28,
+"transfer_frame",
+"printed PETG-CF"
+],
+[
+29,
+"lift_frame",
+"printed PETG-CF"
+],
+[
+30,
+"transfer_funnel",
+"printed PETG-CF"
+],
+[
+31,
+"gate_servo_bracket",
+"printed PETG-CF"
+],
+[
+32,
+"gobilda_outer_race",
+"metal hardware"
+],
+[
+33,
+"turret_motor",
+"goBILDA motor"
+],
+[
+34,
+"turret_pinion",
+"metal hardware"
+],
+[
+35,
+"gobilda_motor_mount",
+"aluminium"
+],
+[
+36,
+"lift_servo_2000_0025_0002",
+"servo"
+],
+[
+37,
+"lift_hub_1908",
+"metal hardware"
+],
+[
+38,
+"lift_far_pivot_screw_M4",
+"metal hardware"
+],
+[
+39,
+"lift_sync_shaft_2106",
+"metal hardware"
+],
+[
+40,
+"lift_sync_collars",
+"metal hardware"
+],
+[
+41,
+"gate_servo_2000_0025_0003",
+"servo"
+],
+[
+42,
+"gate_hub_1908",
+"metal hardware"
+],
+[
+43,
+"gate_pin_screws_M4",
+"metal hardware"
+],
+[
+44,
+"lift_bars",
+"printed, moving / accent"
+],
+[
+45,
+"lift_platform",
+"printed, moving / accent"
+],
+[
+46,
+"gate_slab",
+"printed, moving / accent"
+],
+[
+47,
+"gate_link",
+"printed, moving / accent"
+],
+[
+48,
+"gate_crank",
+"printed, moving / accent"
+],
+[
+49,
+"home_switch_REV_31_1462",
+"printed PETG-CF"
+],
+[
+50,
+"color_sensor_REV_31_1557",
+"printed PETG-CF"
+],
+[
+51,
+"belt_3412_0445",
+"belt"
+]
+]

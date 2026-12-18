@@ -1,0 +1,19 @@
+{
+ "source": "/home/claude/runs/gb5/firefly5_render.py",
+ "full_detail": false,
+ "outputs": [
+  "06_exploded_numbered.png",
+  "06_exploded_legend.png",
+  "07_section_shooter.png",
+  "08_section_transfer.png",
+  "09_detail_bearing_rotation.png",
+  "10_detail_lift.png",
+  "11_detail_gate.png",
+  "12_component_gallery.png",
+  "13_config_POLLEN.png",
+  "14_config_NECTAR.png",
+  "15_robot_integration.png",
+  "16_interactive.html"
+ ],
+ "seconds": 315
+}

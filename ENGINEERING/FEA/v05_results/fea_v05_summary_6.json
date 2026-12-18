@@ -1,0 +1,52 @@
+{
+ "rotating_plate_v04": {
+  "part": "rotating_plate_v04_head_impact",
+  "nodes": 91065,
+  "elements": 54066,
+  "loads": [
+   [
+    "head 1.5 kg: 10 g sideways + 3 g down at the feet",
+    939,
+    [
+     0.0,
+     -147.15,
+     -44.144999999999996
+    ]
+   ]
+  ],
+  "max_disp_mm": 0.02536027431121359,
+  "max_vm_MPa": 2.0715575128010135,
+  "max_vm_away_from_BC_MPa": 1.0069035118228629,
+  "max_p1_away_MPa": 1.0290404309467112,
+  "max_interlayer_tension_away_MPa": 0.0608911,
+  "allow_inplane_MPa": 23.6,
+  "allow_interlayer_MPa": 15.200000000000001,
+  "SF_inplane": 22.933987130406663,
+  "SF_interlayer": 249.62597161161486
+ },
+ "rotating_plate_v05": {
+  "part": "rotating_plate_v05_head_impact",
+  "nodes": 131335,
+  "elements": 76978,
+  "loads": [
+   [
+    "head 1.5 kg: 10 g sideways + 3 g down at the feet",
+    1020,
+    [
+     0.0,
+     -147.15,
+     -44.144999999999996
+    ]
+   ]
+  ],
+  "max_disp_mm": 0.028241152573483967,
+  "max_vm_MPa": 2.4700968656029723,
+  "max_vm_away_from_BC_MPa": 1.0886863072454893,
+  "max_p1_away_MPa": 1.1243568922359146,
+  "max_interlayer_tension_away_MPa": 0.0779778,
+  "allow_inplane_MPa": 23.6,
+  "allow_interlayer_MPa": 15.200000000000001,
+  "SF_inplane": 20.989776611827097,
+  "SF_interlayer": 194.92727417290564
+ }
+}

@@ -1,0 +1,111 @@
+status,category,basis,check,detail,physically tested
+PASS,solid validity,exact,"base_plate: one valid solid, fits 256 mm bed",solids=1 200x184x8,NO
+PASS,solid validity,exact,"mount_spacer_1: one valid solid, fits 256 mm bed",solids=1 12x12x9,NO
+PASS,solid validity,exact,"mount_spacer_2: one valid solid, fits 256 mm bed",solids=1 12x12x9,NO
+PASS,solid validity,exact,"mount_spacer_3: one valid solid, fits 256 mm bed",solids=1 12x12x9,NO
+PASS,solid validity,exact,"mount_spacer_4: one valid solid, fits 256 mm bed",solids=1 12x12x9,NO
+PASS,solid validity,exact,"pinion_guard: one valid solid, fits 256 mm bed",solids=1 41x79x24,NO
+PASS,solid validity,exact,"mount_rail_right: one valid solid, fits 256 mm bed",solids=1 203x17x18,NO
+PASS,solid validity,exact,"mount_rail_left: one valid solid, fits 256 mm bed",solids=1 203x17x27,NO
+PASS,solid validity,exact,"cable_anchor_base: one valid solid, fits 256 mm bed",solids=1 22x12x14,NO
+PASS,solid validity,exact,"spacer_ring: one valid solid, fits 256 mm bed",solids=1 140x140x10,NO
+PASS,solid validity,exact,"rotating_plate: one valid solid, fits 256 mm bed",solids=1 168x176x10,NO
+PASS,solid validity,exact,"side_plate_motor: one valid solid, fits 256 mm bed",solids=1 242x23x88,NO
+PASS,solid validity,exact,"side_plate_plain: one valid solid, fits 256 mm bed",solids=1 232x23x88,NO
+PASS,solid validity,exact,"shooter_guard: one valid solid, fits 256 mm bed",solids=1 101x106x63,NO
+PASS,solid validity,exact,"brace_rear: one valid solid, fits 256 mm bed",solids=1 12x106x12,NO
+PASS,solid validity,exact,"brace_top: one valid solid, fits 256 mm bed",solids=1 12x106x12,NO
+PASS,solid validity,exact,"belt_cover: one valid solid, fits 256 mm bed",solids=1 215x19x68,NO
+PASS,solid validity,exact,"transfer_frame: one valid solid, fits 256 mm bed",solids=1 153x160x96,NO
+PASS,solid validity,exact,"lift_frame: one valid solid, fits 256 mm bed",solids=1 92x100x50,NO
+PASS,solid validity,exact,"transfer_funnel: one valid solid, fits 256 mm bed",solids=1 158x242x158,NO
+PASS,solid validity,exact,"gate_servo_bracket: one valid solid, fits 256 mm bed",solids=1 96x38x98,NO
+PASS,solid validity,exact,"floating_ramp: one valid solid, fits 256 mm bed",solids=1 39x104x72,NO
+PASS,solid validity,exact,"lift_bar_x12: one valid solid, fits 256 mm bed",solids=1 60x4x10,NO
+PASS,solid validity,exact,"lift_platform: one valid solid, fits 256 mm bed",solids=1 66x48x16,NO
+PASS,solid validity,exact,"gate_slab: one valid solid, fits 256 mm bed",solids=1 7x116x70,NO
+PASS,solid validity,exact,"gate_link: one valid solid, fits 256 mm bed",solids=1 11x4x61,NO
+PASS,solid validity,exact,"gate_crank: one valid solid, fits 256 mm bed",solids=1 34x5x54,NO
+PASS,solid validity,exact,"lift_sync_collar_x2: one valid solid, fits 256 mm bed",solids=1 14x3x14,NO
+PASS,static interference,exact,"rotating head self-interference, ramp at POLLEN position",[],NO
+PASS,static interference,exact,"rotating head self-interference, ramp at NECTAR position",[],NO
+PASS,static interference,simplified,"stationary parts self-interference (lift down, gate open)",[],NO
+PASS,static interference,exact,hard stops,+164.4/-164.4; software +/-159 deg,NO
+PASS,static interference,simplified,"rotation sweep 15 deg steps, both ramp positions, against stationary parts",{},NO
+PASS,motion model,kinematic,"POLLEN: head entry at every turret angle (lead-in pushes it onto the wheel; no jam, no obstruction)",50/50 cases OK; failures []; max ramp retraction 6.0 of 42.3 mm,NO
+INFO,motion model,kinematic,POLLEN: lift height needed for hand-off,platform top 4..14 mm (turret frame),NO
+PASS,motion model,kinematic,"NECTAR: head entry at every turret angle (lead-in pushes it onto the wheel; no jam, no obstruction)",50/50 cases OK; failures []; max ramp retraction 26.0 of 42.3 mm,NO
+INFO,motion model,kinematic,NECTAR: lift height needed for hand-off,platform top -2..4 mm (turret frame),NO
+PASS,motion model,kinematic,lift bars and platform clear every stationary part over the stroke (9 positions),{},NO
+PASS,motion model,kinematic,lift at the top of its stroke clears the rotating head at every turret angle,{},NO
+PASS,static interference,exact,lift motion is purely vertical (platform pivot x constant over the stroke),"stroke 117 mm, 8.0..66.8 deg",NO
+PASS,static interference,exact,POLLEN: seated piece (against the +X wall) is supported by the platform,centre x 13.0,NO
+PASS,motion model,kinematic,POLLEN: clears the tube and turret bores on the way up,worst 0.3 mm (turret bore),NO
+PASS,static interference,exact,NECTAR: seated piece (against the +X wall) is supported by the platform,centre x 2.8,NO
+PASS,motion model,kinematic,NECTAR: clears the tube and turret bores on the way up,worst 0.1 mm (lift tube),NO
+PASS,motion model,kinematic,POLLEN: piece waiting at the closed gate is clear of the lift sweep,0.0 mm,NO
+PASS,static interference,exact,POLLEN: open gate leaves the entry path clear,0.0 mm,NO
+PASS,static interference,exact,POLLEN: closed gate stops it,test penetration 3.0 mm,NO
+PASS,motion model,kinematic,NECTAR: piece waiting at the closed gate is clear of the lift sweep,0.0 mm,NO
+PASS,static interference,exact,NECTAR: open gate leaves the entry path clear,0.0 mm,NO
+PASS,static interference,exact,NECTAR: closed gate stops it,test penetration 3.0 mm,NO
+PASS,static interference,exact,double feed: seated piece is clear of the closing gate,,NO
+OPEN,motion model,kinematic,double feed: gap needed between consecutive pieces for the gate to close,POLLEN->POLLEN: 30.9 mm; POLLEN->NECTAR: 30.9 mm; NECTAR->POLLEN: 10.6 mm; NECTAR->NECTAR: 10.6 mm (touching pieces jam the gate; your transfer must space them),NO
+PASS,motion model,kinematic,gate linkage clears all stationary parts and itself at 13 crank positions (-90..90 deg),{},NO
+PASS,static interference,exact,"gate link length constant over the stroke (pins on one axis, model consistent)",50.000 mm,NO
+INFO,calculation,calc,gate closing force on whatever is above the slab (stall torque / dz/dphi),-85 deg: 869 N; -45 deg: 81 N; +0 deg: 30 N; +45 deg: 29 N; +80 deg: 110 N; +85 deg: 218 N; +88 deg: 545 N -> a piece or finger over the slab near the end of closing is squeezed hard: software must not close on a detected piece; cover the slab top with the funnel lip,NO
+FAIL,calculation,calc,"lift servo torque vs continuous guideline (21.6 kg-cm stall x 0.33) incl. weight, 4 m/s2 acceleration, pivot friction x1.5, ramp spring 6.0 N",peak 25.0 kg-cm at 28.6 deg; guideline 7.1; stall margin 0.9x,NO
+INFO,calculation,calc,ramp cam ratio used (retraction per mm of lift),"1.75 mm/mm peak (4 mm window) from the feed simulation of the real ramp outline; face-normal estimate 0.94 (v0.4 method, counted clipped faces)",NO
+INFO,calculation,calc,largest ramp spring force the lift can push through anywhere in the ramp zone (continuous guideline),0.9 N - CONFLICT: the spring also has to hold the squeeze during the shot (force not yet known); see report section Lift vs ramp,NO
+PASS,calculation,calc,lift servo duty (moving time / cycle) - heating; holding at the bottom costs ~0 torque,26 % moving; servo heating is NOT modelled; run the 50-cycle heat test (TEST_PLAN T6),NO
+INFO,calculation,calc,lift stroke time,servo minimum 0.20 s at 6 V; commanded 0.35 s (software ramp) to keep acceleration at 4.0 m/s2,NO
+PASS,calculation,calc,"servo electrical limits R502 (stall 2.5 A at 6 V, <4 A; output power < 8 W)",est. peak output 2.8 W,NO
+PASS,calculation,calc,servo travel needed (lift) within 135 deg narrow-PWM range,59 deg,NO
+INFO,static interference,exact,lift hard stops: slider slot ends at commanded range +1.5 deg (top) / -1.0 deg (bottom),slot x -6.5..24.6; platform slot is 1-1.5 deg longer so the frame slot is the stop,NO
+PASS,motion model,kinematic,POLLEN -1.5 mm: head entry still works (tolerance study),"13/13 OK, worst bore overlap +0.3 mm",NO
+PASS,motion model,kinematic,POLLEN +1.5 mm: head entry still works (tolerance study),"13/13 OK, worst bore overlap +0.2 mm",NO
+PASS,motion model,kinematic,NECTAR -1.5 mm: head entry still works (tolerance study),"13/13 OK, worst bore overlap +0.1 mm",NO
+PASS,motion model,kinematic,NECTAR +1.5 mm: head entry still works (tolerance study),"13/13 OK, worst bore overlap +0.3 mm",NO
+PASS,hardware interface,exact,"belt (pitch path, 3.6 x 9 mm) clears side plate, cover, legs, motor and wheels",{},NO
+PASS,calculation,calc,belt fitting: motor slid in by SLOT_IN gives belt slack to pass the 1.8 mm pulley flanges,12 mm of path slack,NO
+PASS,assumed robot compatibility,assumed,start height <= 18 in (turret only),"top 430 mm, margin 27 mm",NO
+INFO,assumed robot compatibility,assumed,lowest turret point,81 mm above floor (3.20 in),NO
+PASS,assumed robot compatibility,assumed,stationary footprint at base level within mounting area,203 x 185,NO
+INFO,static interference,exact,swept radius of the head (keep-out above your platform),R142 mm,NO
+PASS,static interference,exact,"mount adapter clears turret, transfer and the rotating head",[],NO
+PASS,calculation,calc,thread engagement ring screw M4x20,6.0 mm,NO
+PASS,calculation,calc,thread engagement race/post screw M4x10,6.0 mm,NO
+INFO,calculation,calc,belt 3412-0009-0445 centre distance,"172.4 mm (16T:24T), motor slot -6/+3 mm",NO
+PASS,calculation,calc,wheel shaft bearing pocket fit,14.10 mm for 14 mm OD (coupon decides),NO
+PASS,watertightness,exact,STL watertight base_plate.stl,,NO
+PASS,watertightness,exact,STL watertight mount_spacer_1.stl,,NO
+PASS,watertightness,exact,STL watertight mount_spacer_2.stl,,NO
+PASS,watertightness,exact,STL watertight mount_spacer_3.stl,,NO
+PASS,watertightness,exact,STL watertight mount_spacer_4.stl,,NO
+PASS,watertightness,exact,STL watertight pinion_guard.stl,,NO
+PASS,watertightness,exact,STL watertight mount_rail_right.stl,,NO
+PASS,watertightness,exact,STL watertight mount_rail_left.stl,,NO
+PASS,watertightness,exact,STL watertight cable_anchor_base.stl,,NO
+PASS,watertightness,exact,STL watertight spacer_ring.stl,,NO
+PASS,watertightness,exact,STL watertight rotating_plate.stl,,NO
+PASS,watertightness,exact,STL watertight side_plate_motor.stl,,NO
+PASS,watertightness,exact,STL watertight side_plate_plain.stl,,NO
+PASS,watertightness,exact,STL watertight shooter_guard.stl,,NO
+PASS,watertightness,exact,STL watertight brace_rear.stl,,NO
+PASS,watertightness,exact,STL watertight brace_top.stl,,NO
+PASS,watertightness,exact,STL watertight belt_cover.stl,,NO
+PASS,watertightness,exact,STL watertight transfer_frame.stl,,NO
+PASS,watertightness,exact,STL watertight lift_frame.stl,,NO
+PASS,watertightness,exact,STL watertight transfer_funnel.stl,,NO
+PASS,watertightness,exact,STL watertight gate_servo_bracket.stl,,NO
+PASS,watertightness,exact,STL watertight floating_ramp.stl,,NO
+PASS,watertightness,exact,STL watertight lift_bar_x12.stl,,NO
+PASS,watertightness,exact,STL watertight lift_platform.stl,,NO
+PASS,watertightness,exact,STL watertight gate_slab.stl,,NO
+PASS,watertightness,exact,STL watertight gate_link.stl,,NO
+PASS,watertightness,exact,STL watertight gate_crank.stl,,NO
+PASS,watertightness,exact,STL watertight lift_sync_collar_x2.stl,,NO
+PASS,watertightness,exact,STL watertight bearing_1611.stl,,NO
+PASS,watertightness,exact,STL watertight insert_clearance_slot.stl,,NO
+PASS,watertightness,exact,STL watertight servo_ears_16mm_pattern.stl,,NO
+PASS,watertightness,exact,STL watertight hole_template.stl,,NO

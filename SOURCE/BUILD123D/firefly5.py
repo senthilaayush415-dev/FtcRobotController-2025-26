@@ -814,6 +814,7 @@ GATE_BRK_H = [(-10.0, -58.0), (14.0, -58.0)]
 # colour sensor envelope (REV-31-1557 Color Sensor V3): MEASURE/verify against the REV STEP in MANUFACTURERS/key_specs.md
 SENS_W, SENS_H, SENS_D = p("color_sensor_len", 41.5, MFR, "REV-31-1557 STEP"), p("color_sensor_h", 15.0, MFR), p("color_sensor_depth", 16.8, MFR)
 SENS_HOLE_DY, SENS_WIN_Y, SENS_WIN_Z, M3TAP = p("color_sensor_hole_pitch", 32.0, MFR, "2 x M3 along the length"), 18.0, 10.0, 2.5   # lens 15.9 x 7.9
+SENS_ANG = 0.0 if BEARING_MODE == "gobilda" else 90.0   # roller mode: +X is taken by the turret motor under the base
 SENS_PAD_X = 44.0                                                # pad starts inside the tube wall so it is fused over its full width
 SENS_Z = FLOOR + 22.0                                            # looks at the lower half of a seated POLLEN and NECTAR                   # v0.4: gate servo bracket screws (under the flange)
 def make_transfer_frame(th_hi):
@@ -837,10 +838,11 @@ def make_transfer_frame(th_hi):
     for x, y in XFER_H: t -= cyl(x, y, M4C, -99, 0) + cyl(x, y, 8, -99, zt)
     t -= box(FLOOR_OPEN[0], FLOOR_OPEN[1], -FLOOR_OPEN[2], FLOOR_OPEN[2], FLOOR-10, FLOOR+1)
     # colour sensor (REV-31-1557) window and mount pad on the +X wall, looking at the seated piece
-    pad = box(SENS_PAD_X, ro + 4, -SENS_W/2 - 3, SENS_W/2 + 3, SENS_Z - SENS_H/2 - 3, SENS_Z + SENS_H/2 + 3)
+    sr = Rot(0, 0, SENS_ANG)                                   # features built on +X, then turned to the sensor angle
+    pad = sr*box(SENS_PAD_X, ro + 4, -SENS_W/2 - 3, SENS_W/2 + 3, SENS_Z - SENS_H/2 - 3, SENS_Z + SENS_H/2 + 3)
     t += pad - cyl(0, 0, ri, SENS_Z - 20, SENS_Z + 20)
-    t -= box(ri - 3, ro + 5, -SENS_WIN_Y/2, SENS_WIN_Y/2, SENS_Z - SENS_WIN_Z/2, SENS_Z + SENS_WIN_Z/2)
-    for dy in (-SENS_HOLE_DY/2, SENS_HOLE_DY/2): t -= xcyl(dy, SENS_Z, M3TAP, SENS_PAD_X + 2, ro + 5)
+    t -= sr*box(ri - 3, ro + 5, -SENS_WIN_Y/2, SENS_WIN_Y/2, SENS_Z - SENS_WIN_Z/2, SENS_Z + SENS_WIN_Z/2)
+    for dy in (-SENS_HOLE_DY/2, SENS_HOLE_DY/2): t -= sr*xcyl(dy, SENS_Z, M3TAP, SENS_PAD_X + 2, ro + 5)
     return single(t)
 # ---- v0.4 gate: servo -> 1908 hub -> printed crank -> printed link -> slab. Every pin axis is along Y (v0.3 had
 # the slab lug bored along X while the link was bored along Y, so it could not be assembled).
@@ -1020,7 +1022,7 @@ _ro = TUBE_ID/2 + TUBE_WALL
 _yo = -MOUNT_W/2 + HOME_WALL
 SENSORS = dict(home_switch_REV_31_1462=box(-HOME_SW["L"]/2, HOME_SW["L"]/2, _yo, _yo + HOME_SW["T"],
                                            PLATFORM_Z - T0 - 0.5 - HOME_SW["H"], PLATFORM_Z - T0 - 0.5),
-               color_sensor_REV_31_1557=box(_ro + 4, _ro + 4 + SENS_D, -SENS_W/2, SENS_W/2, SENS_Z - SENS_H/2, SENS_Z + SENS_H/2))
+               color_sensor_REV_31_1557=Rot(0, 0, SENS_ANG)*box(_ro + 4, _ro + 4 + SENS_D, -SENS_W/2, SENS_W/2, SENS_Z - SENS_H/2, SENS_Z + SENS_H/2))
 # %% CELL 8: assemblies
 def turret_parts(ball_name="POLLEN", lift=None, gate_closed=False, proxy=False, export=False):
     lift = TH_LO if lift is None else lift
@@ -1121,7 +1123,7 @@ def build_registry():
     for x, y in FUNNEL_H: hw(M4[16], "M4 SHCS funnel post to base (insert)", ax(x, y, -19.0, "+z"))
     hw("REV-31-1462", "REV Magnetic Limit Switch (turret home), with its magnet in the stop-tab pocket", Pos(0, -MOUNT_W/2 + HOME_WALL, PLATFORM_Z - T0 - 0.5 - HOME_SW["H"] - 12.5),
        group="stat", src="REV", note="REV STEP placed (body); magnet 6 x 5 pressed into the rotating plate")
-    hw("REV-31-1557", "REV Color Sensor V3 (piece presence at the seat, I2C)", Pos(TUBE_ID/2 + TUBE_WALL + 4, 0, SENS_Z)*Rot(0, 0, -90),
+    hw("REV-31-1557", "REV Color Sensor V3 (piece presence at the seat, I2C)", Rot(0, 0, SENS_ANG)*Pos(TUBE_ID/2 + TUBE_WALL + 4, 0, SENS_Z)*Rot(0, 0, -90),
        group="stat", src="REV", note="REV STEP placed; window (y=0 face) looks through the tube")
     for k in range(2): hw("M3 x 16 SHCS + M3 nut (generic, supplier TBD)", "home switch to rail pod", group="stat", note="awaiting selection")
     for k in range(2): hw("M3 x 8 SHCS (generic, supplier TBD)", "colour sensor to housing pad (threads into printed 2.5 mm hole; heat-set M3 insert alternative)", group="stat", note="awaiting selection")

@@ -20,3 +20,10 @@
 - Contact classification; piece-size tolerance study; verification categories.
 - Roller mode: motor/flange clash, gate/flange clash, mount centre, tangent holes fixed.
 - CalculiX FEA (side plate v0.3 vs v0.4, rail stop hit); PyVista renders; Plotly viewer; Java subsystem generated from CAD.
+
+## v0.5 (2026-12-17)
+- Redesigned base, spacer ring, rotating plate, rails (closed box), transfer housing (revolved), funnel (loft), lift cradle/frame, guard, belt cover; design-language helpers (rnd/plate/revolve/ring_pockets).
+- REV-31-1462 home switch + magnet and REV-31-1557 colour sensor modelled from REV STEP; STEP placed in full detail.
+- Audit: ramp lead lip was clipped off in v0.3/v0.4; lift torque now computed from the feed simulation of the real outline -> FAIL 25.0 kg-cm (was reported 11.4 in v0.4 by a method that counted missing faces). Open decision F2.
+- Hard stops +/-164.4, software +/-159 (rounded tab roots). Java regenerated (HOME_SWITCH_DEG 0).
+- FEA v0.4 vs v0.5: rail, rotating plate. Print profiles, assembly guide, FMEA F21-F27, measurements M16-M19, SKU database, Onshape rail FeatureScript with switch pocket.
